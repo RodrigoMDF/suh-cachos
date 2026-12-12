@@ -1,1 +1,311 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suh Cachos | Especialista em Cachos e Crespos • São Gonçalo e Maricá</title>
+<meta name="description" content="Corte a seco, definição, cronograma capilar e transição para cabelos cacheados e crespos em São Gonçalo e Maricá. Descubra seu protocolo e agende pelo WhatsApp.">
+<meta name="robots" content="noindex,nofollow"><!-- PRÉVIA: remover esta linha ao publicar de verdade -->
+<meta name="theme-color" content="#041A14">
+<meta property="og:title" content="Suh Cachos | Cachos e Crespos">
+<meta property="og:description" content="Descubra seu protocolo e agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{serif:['Playfair Display','serif'],sans:['Plus Jakarta Sans','sans-serif']},colors:{suh:{950:'#041A14'},terra:{300:'#FDBA74',400:'#FB923C',500:'#EA580C'}}}}}
+</script>
+<style>
+*{-webkit-tap-highlight-color:transparent}
+body{background:#03110D;color:#F5F5F4;overflow-x:hidden;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#0B362A,#061F18 48%,#03110D)}
+.rays{position:fixed;inset:-20% -20% auto;height:80vh;z-index:0;pointer-events:none;background:conic-gradient(from 155deg at 50% -10%,transparent 0,rgba(251,146,60,.12) 18deg,transparent 36deg,rgba(16,185,129,.13) 54deg,transparent 75deg);animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{opacity:.55}}
+.pt{position:fixed;bottom:0;border-radius:9999px;background:#FDBA74;pointer-events:none;z-index:1;opacity:0;animation:up linear infinite;will-change:transform}
+@keyframes up{0%{transform:translateY(0);opacity:0}25%{opacity:.8}80%{opacity:.7}100%{transform:translateY(-110vh);opacity:0}}
+body.paused .pt,body.paused .rays{animation-play-state:paused}
+.card{background:rgba(8,36,28,.86);border:1px solid rgba(253,186,116,.25);border-radius:1.5rem;box-shadow:0 18px 36px -16px rgba(0,0,0,.75),inset 0 1px 1px rgba(255,255,255,.12)}
+@media(min-width:768px){.card{backdrop-filter:blur(14px)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;border-radius:1rem;min-height:48px;transition:transform .12s,box-shadow .12s}
+.b-terra{background:linear-gradient(#FB923C,#EA580C 65%,#C2410C);color:#fff;box-shadow:0 6px 0 #7C2D12,0 12px 24px rgba(234,88,12,.3)}
+.b-terra:active{transform:translateY(4px);box-shadow:0 2px 0 #7C2D12}
+.b-gl{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.5);color:#fff}
+.b-gl:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.view{display:none;animation:in .3s ease both}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.dock{background:rgba(6,31,24,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.8)}
+.tab[aria-current=page]{background:linear-gradient(135deg,#FB923C,#EA580C);color:#fff;box-shadow:0 6px 16px rgba(234,88,12,.4)}
+.seg[aria-pressed=true]{background:#EA580C;color:#fff}
+.sel[aria-pressed=true]{border-color:#FB923C;background:linear-gradient(160deg,rgba(234,88,12,.22),rgba(6,31,24,.92));box-shadow:0 0 22px rgba(251,146,60,.22)}
+.lb{display:block;font-size:.8rem;font-weight:700;color:#E7E5E4;margin-bottom:.35rem}
+.in{width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.85rem 1rem;color:#fff;font-size:16px}
+.in:focus{outline:none;border-color:#FB923C}
+select.in option{background:#041A14}
+input[type=date]{color-scheme:dark}
+:focus-visible{outline:3px solid #FDBA74;outline-offset:2px}
+.ba{position:relative;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--p:50%;user-select:none}
+.ba>div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background-size:cover;background-position:center}
+.ba .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0);background-color:#2a2926;background-image:linear-gradient(135deg,#3b3a35,#1c1b18)}
+.ba .depois{background-color:#7C2D12;background-image:linear-gradient(135deg,#C2410C,#7C2D12)}
+.ba .hd{inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:#fff;display:block}
+.ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:9999px;background:#fff;color:#7C2D12;display:grid;place-items:center;font-weight:800}
+.chip{position:absolute;top:.6rem;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .65rem;border-radius:9999px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-terra-400 selection:text-suh-950 font-sans">
+<div class="bg"></div><div class="rays"></div><div id="pts" aria-hidden="true"></div>
+
+<div class="relative z-10">
+<div class="bg-black/50 border-b border-white/10 text-stone-300 text-center text-xs py-1.5 px-3">Prévia demonstrativa • <span class="text-terra-300 font-bold">RD Digital</span> para Suh Cachos • textos e valores de exemplo</div>
+
+<header class="sticky top-0 z-40 px-5 py-2.5 border-b border-white/10" style="background:rgba(4,26,20,.95)">
+  <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-full bg-white/5 border border-terra-400/40 grid place-items-center text-lg" aria-hidden="true">🦱</span><strong class="font-serif text-lg text-white">Suh Cachos</strong></div>
+    <div id="uniTop" class="inline-flex rounded-full bg-black/50 p-1 border border-white/15 text-xs font-bold" role="group" aria-label="Unidade"></div>
+  </div>
+</header>
+
+<main class="max-w-2xl mx-auto px-5 pt-6">
+
+<!-- INÍCIO -->
+<section id="v-inicio" class="view on space-y-8">
+  <div class="text-center flex flex-col items-center">
+    <p class="text-xs font-bold tracking-widest uppercase text-terra-300 mb-2">Estúdio especializado em cabelos naturais</p>
+    <h1 class="font-serif text-4xl font-bold text-white leading-[1.1]">Cachos e crespos com <span class="text-terra-300">cuidado de especialista</span></h1>
+    <p class="text-stone-200 text-base mt-3 max-w-sm leading-relaxed">Corte a seco, definição duradoura, cronograma capilar e transição com acolhimento em São Gonçalo e Maricá.</p>
+    <!-- Confirmar o número de seguidoras antes de publicar -->
+    <span class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>+53 mil seguidoras</span>
+    <div class="w-full max-w-sm space-y-3.5 mt-6">
+      <button type="button" data-go="agenda" class="btn b-terra w-full py-4 text-base">Agendar meu horário →</button>
+      <button type="button" data-go="diagnostico" class="btn b-gl w-full py-3.5 text-sm">✨ Descobrir o protocolo ideal para meu cacho</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3.5">
+    <button type="button" data-go="diagnostico" class="card col-span-2 p-4 text-left flex items-center justify-between gap-3">
+      <span><span class="block text-xs font-bold text-emerald-300">Consultoria rápida • 3 perguntas</span><span class="block font-serif text-xl font-bold text-white mt-0.5">Diagnóstico do seu fio</span><span class="block text-sm text-stone-300 mt-0.5">Receba um protocolo sugerido e já leve para a agenda.</span></span><span class="text-3xl" aria-hidden="true">🌀</span>
+    </button>
+    <button type="button" data-go="servicos" class="card p-4 text-left"><span class="text-2xl block mb-1" aria-hidden="true">💆‍♀️</span><span class="block font-bold text-white">Serviços</span><span class="block text-sm text-stone-300">Corte, cronograma e transição</span></button>
+    <button type="button" data-go="agenda" class="card p-4 text-left"><span class="text-2xl block mb-1" aria-hidden="true">📅</span><span class="block font-bold text-white">Agenda</span><span class="block text-sm text-stone-300">Peça seu horário em 1 toque</span></button>
+  </div>
+
+  <div class="card p-5">
+    <p class="text-xs font-bold text-terra-300">Resultados</p>
+    <h2 class="font-serif text-2xl font-bold text-white mb-3">Arraste e compare</h2>
+    <div id="ba" class="ba" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <div class="depois"><span class="chip" style="right:.6rem">Depois</span><span class="text-6xl" aria-hidden="true">🌀</span></div>
+      <div class="antes"><span class="chip" style="left:.6rem">Antes</span><span class="text-6xl" aria-hidden="true">🌫️</span></div>
+      <div class="hd"></div>
+    </div>
+    <p class="text-xs text-stone-300 mt-3">Prévia ilustrativa. As fotos reais entram aqui, sempre com autorização das clientes.</p>
+  </div>
+
+  <div>
+    <h2 class="font-serif text-2xl font-bold text-white mb-1">Nossas unidades</h2>
+    <p class="text-sm text-stone-300 mb-4">Onde você quer ser atendida?</p>
+    <div id="uniCards" class="grid sm:grid-cols-2 gap-3.5 mb-4"></div>
+    <div class="card overflow-hidden" style="border-width:2px">
+      <div class="min-h-[170px] bg-gradient-to-b from-[#134E3E] via-[#0B3026] to-[#051813] flex flex-col justify-between p-4">
+        <span class="self-start px-2.5 py-1 rounded-full bg-black/55 border border-white/15 text-xs font-bold text-stone-200">🎨 Prévia ilustrativa do espaço</span>
+        <div class="text-center py-2"><div class="text-5xl mb-2" aria-hidden="true">🌿✨🦱</div><span id="uTag" class="inline-block px-4 py-1 rounded-full bg-black/40 border border-white/15 text-xs font-bold text-terra-300"></span></div>
+      </div>
+      <div class="p-5 bg-black/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><span class="text-xs font-bold text-terra-300">Unidade selecionada</span><h3 id="uTit" class="font-serif text-xl font-bold text-white"></h3><p id="uInfo" class="text-sm text-stone-300 mt-1"></p></div>
+        <a id="uMap" href="#" target="_blank" rel="noopener" class="btn b-gl shrink-0 px-4 py-3 text-sm">Ver rota no Google ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="shareBtn" data-share class="btn b-gl w-full py-3 text-sm">Compartilhar com uma amiga</button>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="v-diagnostico" class="view space-y-5">
+  <div><h2 class="font-serif text-3xl font-bold text-white">Diagnóstico do fio</h2><p class="text-sm text-stone-300">Três perguntas rápidas para sugerir seu protocolo.</p></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="v-servicos" class="view space-y-5">
+  <div class="flex items-end justify-between gap-3"><div><h2 class="font-serif text-3xl font-bold text-white">Nossos serviços</h2><p class="text-sm text-stone-300">Toque para agendar.</p></div><span class="text-xs text-stone-300 shrink-0">Valores ilustrativos</span></div>
+  <div id="servs" class="space-y-3"></div>
+</section>
+
+<!-- AGENDA -->
+<section id="v-agenda" class="view space-y-5">
+  <div><h2 class="font-serif text-3xl font-bold text-white">Solicitar meu horário</h2><p class="text-sm text-stone-300">Sua mensagem segue pronta para o WhatsApp da Suelen.</p></div>
+  <div id="resumo" class="card p-4"></div>
+  <form id="agForm" class="card p-6 space-y-4">
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="lb" for="agNome">Seu nome</label><input class="in" id="agNome" required autocomplete="name" placeholder="Ex.: Camilla Souza"></div>
+      <div><label class="lb" for="agData">Data preferida</label><input class="in" id="agData" type="date" required></div>
+    </div>
+    <div><span class="lb">Turno de preferência</span><div id="turnos" class="grid grid-cols-3 gap-2.5" role="group" aria-label="Turno"></div></div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="lb" for="agUni">Unidade</label><select class="in" id="agUni"></select></div>
+      <div><label class="lb" for="agServ">Serviço</label><select class="in" id="agServ"></select></div>
+    </div>
+    <div><label class="lb" for="agObs">Observações (opcional)</label><input class="in" id="agObs" placeholder="Ex.: primeira vez, tenho química no fio"></div>
+    <button type="submit" class="btn b-terra w-full py-4 text-base">Confirmar horário no WhatsApp</button>
+  </form>
+  <p class="text-center text-xs text-stone-300">Prévia demonstrativa • RD Digital</p>
+</section>
+</main>
+
+<nav id="dock" aria-label="Navegação principal" class="dock fixed left-4 right-4 z-50 max-w-md mx-auto rounded-3xl p-2 flex" style="bottom:calc(1rem + env(safe-area-inset-bottom))"></nav>
+</div>
+
+<script>
+const WPP="5521987966092",NOME="Suh Cachos",K="suh_v1";
+const ROTAS=["inicio","diagnostico","servicos","agenda"];
+const FOTOS={antes:"",depois:""}; /* URLs das fotos reais (com autorização das clientes) */
+const I=p=>`<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const DOCK=[["inicio","Início",'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["diagnostico","Diagnóstico",'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>'],["servicos","Serviços",'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'],["agenda","Agenda",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>']];
+const TURNOS=["Manhã (09h às 12h)","Tarde (13h às 16h)","Fim de tarde (16h às 19h)"];
+const UNI={
+ sg:{n:"São Gonçalo",sig:"SG",resumo:"Atendimento completo com especialista em cachos, crespos e transição capilar.",tag:"Estúdio Suh Cachos • São Gonçalo, RJ",info:"Horário de exemplo: terça a sábado, 09h às 19h, com agendamento.",maps:"https://www.google.com/maps/search/?api=1&query=Suh+Cachos+Sao+Goncalo+RJ"},
+ marica:{n:"Maricá",sig:"MA",resumo:"Toda a experiência Suh Cachos pertinho de você, na Região dos Lagos.",tag:"Estúdio Suh Cachos • Maricá, RJ",info:"Atendimento com hora marcada. Horários de exemplo.",maps:"https://www.google.com/maps/search/?api=1&query=Suh+Cachos+Marica+RJ"}
+};
+const SERV=[
+ {id:"corte",e:"✂️",n:"Corte especializado a seco + finalização",d:"Formato personalizado, respeitando o encolhimento de cada mecha.",p:"R$ 130"},
+ {id:"cron",e:"💧",n:"Cronograma capilar + fitagem",d:"Hidratação, nutrição ou reconstrução conforme a necessidade do fio.",p:"R$ 150"},
+ {id:"combo",e:"✨",n:"Combo revitalização total",d:"Avaliação, corte a seco, tratamento profundo e definição.",p:"R$ 220",tag:"Mais completo"},
+ {id:"trans",e:"🌱",n:"Transição capilar / big chop acolhedor",d:"Corte libertador ou texturização em duas texturas, com orientação para o cuidado em casa.",p:"R$ 160"},
+ {id:"aval",e:"🔍",n:"Avaliação capilar personalizada",d:"Análise do fio e plano de cuidados.",p:"Consulte"}
+];
+const QUIZ=[
+ {k:"curv",q:"Qual é a curvatura do seu fio?",o:[["ond","〰️","Ondulado","2A • 2B • 2C"],["cac","🌀","Cacheado","3A • 3B • 3C"],["cre","☁️","Crespo","4A • 4B • 4C"],["tra","🌱","Em transição","química saindo"]]},
+ {k:"est",q:"Como está o fio hoje?",o:[["sec","🏜️","Ressecado","opaco e áspero"],["que","✂️","Quebradiço","pontas abertas"],["oleo","💧","Oleoso na raiz","pontas secas"],["ok","🌿","Saudável","só manter"]]},
+ {k:"met",q:"O que você quer agora?",o:[["def","🌀","Definição","cachos marcados"],["vol","☁️","Volume e forma","corte e modelagem"],["tra","🌱","Mudança","transição ou big chop"],["cui","💆‍♀️","Cuidar do fio","tratamento"]]}
+];
+const CURV={
+ ond:{t:"Corte a seco leve + hidronutrição sem pesar",d:"Para fios ondulados (2A–2C): devolve movimento, reduz o frizz e valoriza a definição da raiz às pontas com finalização leve."},
+ cac:{t:"Corte em camadas + nutrição e fitagem",d:"Para cachos definidos (3A–3C): reposição de óleos vegetais, controle de porosidade e definição que dura."},
+ cre:{t:"Umectação profunda + reconstrução e volume",d:"Para fios crespos (4A–4C): nutrição para evitar quebra, maciez e volume estruturado."},
+ tra:{t:"Acolhimento na transição + texturização ou big chop",d:"Para quem está deixando a química: corte libertador ou harmonização das duas texturas, com carinho."}
+};
+const EST={sec:"Fio ressecado: priorize hidratação e umectação.",que:"Fio quebradiço: reconstrução vem antes de química e calor.",oleo:"Raiz oleosa: limpeza leve na raiz e nutrição só nos comprimentos.",ok:"Fio saudável: foco em manutenção e finalização."};
+const svcFor=a=>a.curv==="tra"||a.met==="tra"?"trans":a.met==="cui"?"cron":(a.est==="sec"||a.est==="que")?"combo":"corte";
+const lab=(k,v)=>QUIZ.find(q=>q.k===k).o.find(o=>o[0]===v)[2];
+
+const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s);
+const REDUCE=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const dataBR=iso=>iso.split("-").reverse().join("/");
+const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const wpp=t=>{const u=`https://wa.me/${WPP}?text=${encodeURIComponent(t)}`,w=open(u,"_blank");w?w.opener=null:location.href=u};
+
+let S=Object.assign({uni:"sg",serv:"combo",dg:null},store.get(K)||{});
+if(!UNI[S.uni])S.uni="sg";
+if(!SERV.some(s=>s.id===S.serv))S.serv="combo";
+if(S.dg&&!(S.dg.curv in CURV&&S.dg.est in EST))S.dg=null;
+const persist=()=>store.set(K,S);
+let turno=0,qz={i:S.dg?QUIZ.length:0,a:S.dg||{}};
+
+/* ===== Estrutura ===== */
+$("dock").innerHTML=DOCK.map(([r,l,p])=>`<button type="button" id="dock-${r}" data-go="${r}" class="tab flex-1 py-2.5 rounded-2xl flex flex-col items-center gap-1 text-stone-200">${I(p)}<span class="text-xs font-bold">${l}</span></button>`).join("");
+$("agUni").innerHTML=Object.entries(UNI).map(([k,u])=>`<option value="${k}">${u.n}</option>`).join("");
+$("agServ").innerHTML=SERV.map(s=>`<option value="${s.id}">${s.e} ${s.n}</option>`).join("");
+$("turnos").innerHTML=TURNOS.map((t,i)=>`<button type="button" class="sel btn b-gl py-3 text-xs" data-turno="${i}" aria-pressed="${i===turno}">${["☀️ Manhã","🌤️ Tarde","✨ Fim de tarde"][i]}</button>`).join("");
+$("servs").innerHTML=SERV.map(s=>`<article class="card p-4 flex items-center justify-between gap-3"><div class="min-w-0"><h3 class="font-serif text-base font-bold text-white">${s.e} ${s.n}</h3><p class="text-sm text-stone-300 mt-0.5">${s.d}</p>${s.tag?`<span class="inline-block mt-1.5 text-xs font-bold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">${s.tag}</span>`:""}</div><div class="shrink-0 text-right space-y-2"><div class="text-sm font-extrabold text-terra-300">${s.p}</div><button type="button" data-serv="${s.id}" class="btn b-terra px-4 py-2 text-xs" style="min-height:40px">Agendar</button></div></article>`).join("");
+$("agData").value=$("agData").min=hojeISO();
+$("agUni").onchange=e=>{S.uni=e.target.value;persist();renderUni()};
+$("agServ").onchange=e=>{S.serv=e.target.value;persist();renderResumo()};
+{const a=$("ba").querySelector(".antes"),d=$("ba").querySelector(".depois");
+ if(FOTOS.antes)a.style.backgroundImage=`url(${FOTOS.antes})`;if(FOTOS.depois)d.style.backgroundImage=`url(${FOTOS.depois})`}
+
+/* ===== Unidade e resumo ===== */
+function renderUni(){
+ const u=UNI[S.uni];
+ $("uniTop").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="seg px-3 py-1.5 rounded-full text-stone-200" data-uni="${k}" aria-pressed="${k===S.uni}">${x.n}</button>`).join("");
+ $("uniCards").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="sel card text-left p-4" data-uni="${k}" aria-pressed="${k===S.uni}"><span class="flex items-center justify-between mb-1"><span class="font-serif font-bold text-lg text-white">Unidade ${x.n}</span><span class="text-xs font-bold text-terra-300 bg-terra-500/20 px-2 py-0.5 rounded-full">${x.sig}</span></span><span class="block text-sm text-stone-300">${x.resumo}</span></button>`).join("");
+ $("uTag").textContent=u.tag;$("uTit").textContent="Unidade "+u.n;$("uInfo").textContent=u.info;$("uMap").href=u.maps;
+ $("agUni").value=S.uni;renderResumo();
+}
+function renderResumo(){
+ const s=SERV.find(x=>x.id===S.serv),d=S.dg;
+ $("resumo").innerHTML=`<span class="text-xs font-bold text-terra-300">Seu pedido</span><p class="text-white font-semibold mt-1">${s.e} ${s.n}</p><p class="text-sm text-stone-300">Unidade ${UNI[S.uni].n}${d?` • ${lab("curv",d.curv)}`:""}</p>${d?"":`<button type="button" data-go="diagnostico" class="text-sm font-bold text-terra-300 underline mt-2">Fazer o diagnóstico rápido (opcional)</button>`}`;
+ $("agServ").value=S.serv;
+}
+
+/* ===== Diagnóstico ===== */
+function renderQuiz(){
+ const box=$("quiz"),n=QUIZ.length;
+ if(qz.i>=n){
+  const a=qz.a,c=CURV[a.curv],s=SERV.find(x=>x.id===svcFor(a));
+  box.innerHTML=`<div class="card p-6 space-y-4"><div><span class="text-xs font-bold text-emerald-300">Protocolo sugerido</span><h2 id="qH" tabindex="-1" class="font-serif text-2xl font-bold text-white mt-0.5">${c.t}</h2></div><p class="text-sm text-stone-200 leading-relaxed">${c.d}</p><p class="text-sm text-stone-200 bg-black/35 border border-white/10 rounded-xl p-3">${EST[a.est]}</p><div class="bg-black/45 border border-terra-400/40 rounded-2xl p-4"><span class="text-xs font-bold text-terra-300">Serviço indicado</span><p class="text-white font-semibold mt-0.5">${s.e} ${s.n} <span class="text-terra-300">• ${s.p}</span></p></div><button type="button" data-serv="${s.id}" class="btn b-terra w-full py-4 text-sm">Agendar este protocolo</button><button type="button" data-restart class="btn b-gl w-full py-3 text-sm">Refazer diagnóstico</button><p class="text-xs text-stone-300">Sugestão de apoio. A avaliação presencial define o protocolo ideal para o seu fio.</p></div>`;
+ }else{
+  const q=QUIZ[qz.i];
+  box.innerHTML=`<div class="card p-6"><div class="h-1.5 rounded-full bg-white/10 mb-4"><div class="h-full rounded-full bg-terra-500" style="width:${qz.i/n*100}%"></div></div><span class="text-xs font-bold text-terra-300">Pergunta ${qz.i+1} de ${n}</span><h2 id="qH" tabindex="-1" class="font-serif text-2xl font-bold text-white mt-1 mb-4">${q.q}</h2><div class="grid grid-cols-2 gap-2.5">${q.o.map(o=>`<button type="button" data-ans="${q.k}:${o[0]}" class="btn b-gl flex-col p-4 text-center"><span class="text-2xl" aria-hidden="true">${o[1]}</span><span class="text-sm">${o[2]}</span><span class="text-xs text-terra-300" style="font-weight:700">${o[3]}</span></button>`).join("")}</div>${qz.i>0?`<button type="button" data-qback class="mt-4 text-sm font-bold text-stone-200 underline">← Voltar</button>`:""}</div>`;
+ }
+ const h=$("qH");h&&h.focus({preventScroll:true});
+}
+
+/* ===== Navegação ===== */
+function show(r){
+ if(!ROTAS.includes(r))r="inicio";
+ ROTAS.forEach(x=>{$("v-"+x).classList.toggle("on",x===r);$("dock-"+x).setAttribute("aria-current",x===r?"page":"false")});
+ scrollTo(0,0);
+ if(r==="diagnostico")renderQuiz();
+}
+const go=r=>location.hash.slice(1)===r?show(r):(location.hash=r);
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+async function compartilhar(){
+ const d={title:NOME,text:"Conheça a Suh Cachos: especialista em cachos e crespos em São Gonçalo e Maricá.",url:location.href.split("#")[0]};
+ if(navigator.share){try{await navigator.share(d)}catch{}}
+ else{try{await navigator.clipboard.writeText(d.url);$("shareBtn").textContent="Link copiado ✓"}catch{}}
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-go],[data-uni],[data-serv],[data-turno],[data-ans],[data-qback],[data-restart],[data-share]");
+ if(!t)return;
+ navigator.vibrate&&navigator.vibrate(8);
+ const d=t.dataset;
+ if(d.go)go(d.go);
+ else if(d.uni){S.uni=d.uni;persist();renderUni()}
+ else if(d.serv){S.serv=d.serv;persist();renderResumo();go("agenda")}
+ else if(d.turno!==undefined){turno=+d.turno;$$("[data-turno]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.turno===turno))}
+ else if(d.ans){const[k,v]=d.ans.split(":");qz.a[k]=v;qz.i++;if(qz.i>=QUIZ.length){S.dg=Object.assign({},qz.a);S.serv=svcFor(S.dg);persist();renderUni()}renderQuiz()}
+ else if(t.hasAttribute("data-qback")){qz.i=Math.max(0,qz.i-1);renderQuiz()}
+ else if(t.hasAttribute("data-restart")){qz={i:0,a:{}};S.dg=null;persist();renderUni();renderQuiz()}
+ else if(t.hasAttribute("data-share"))compartilhar();
+});
+
+/* ===== Agendamento ===== */
+$("agForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const s=SERV.find(x=>x.id===$("agServ").value),u=UNI[$("agUni").value];
+ const m=[`Olá, Suelen! Vim pela prévia do site da *${NOME}* e gostaria de agendar um horário:`,"",`Cliente: *${$("agNome").value.trim()}*`,`Unidade: *${u.n}*`,`Serviço: *${s.n}*`,`Data preferida: *${dataBR($("agData").value)} (${TURNOS[turno]})*`];
+ const d=S.dg;
+ if(d)m.push(`Diagnóstico rápido: ${lab("curv",d.curv)}, fio ${lab("est",d.est).toLowerCase()}${d.met?`, objetivo: ${lab("met",d.met).toLowerCase()}`:""}`);
+ const o=$("agObs").value.trim();if(o)m.push(`Observações: ${o}`);
+ wpp(m.join("\n"));
+});
+
+/* ===== Antes/depois ===== */
+{const ba=$("ba");let on=false;
+ const set=p=>{p=Math.max(0,Math.min(100,p));ba.style.setProperty("--p",p+"%");ba.setAttribute("aria-valuenow",Math.round(p))};
+ const at=x=>{const b=ba.getBoundingClientRect();set((x-b.left)/b.width*100)};
+ ba.addEventListener("pointerdown",e=>{on=true;ba.setPointerCapture(e.pointerId);at(e.clientX)});
+ ba.addEventListener("pointermove",e=>on&&at(e.clientX));
+ ba.addEventListener("pointerup",()=>on=false);
+ ba.addEventListener("pointercancel",()=>on=false);
+ ba.addEventListener("keydown",e=>{const v=+ba.getAttribute("aria-valuenow");if(e.key==="ArrowLeft")set(v-5);if(e.key==="ArrowRight")set(v+5)});
+}
+
+/* ===== Efeitos leves ===== */
+if(!REDUCE){
+ const c=$("pts");
+ for(let i=0;i<10;i++){const p=document.createElement("i"),s=Math.random()*4+2;p.className="pt";p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${8+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;c.append(p)}
+}
+document.addEventListener("visibilitychange",()=>document.body.classList.toggle("paused",document.hidden));
+
+renderUni();show(location.hash.slice(1));
+</script>
+</body>
+</html>
