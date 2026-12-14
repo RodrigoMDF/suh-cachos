@@ -122,6 +122,201 @@ input[type=date]{color-scheme:dark}
   <button type="button" id="shareBtn" data-share class="btn b-gl w-full py-3 text-sm">Compartilhar com uma amiga</button>
 </section>
 
+  <section id="unidades" class="py-16 px-4 max-w-6xl mx-auto">
+  <div class="text-center mb-10">
+    <h2 class="text-3xl font-bold">Nossas Unidades — Suh Cachos</h2>
+    <p class="mt-2 opacity-80">Atendimento especializado em cachos em Niterói, São Gonçalo e Maricá.</p>
+  </div>
+
+  <!-- Cards das 3 unidades -->
+  <div class="grid md:grid-cols-3 gap-6 mb-12">
+    <!-- Niterói -->
+    <article class="rounded-2xl border p-6 shadow-sm flex flex-col justify-between">
+      <div>
+        <h3 class="text-xl font-bold mb-2">📍 Niterói</h3>
+        <p class="text-sm font-medium">Rua Visconde do Rio Branco, 305 — Sala 502, Centro</p>
+        <p class="text-xs opacity-75 mt-1">Ref.: Frente ao terminal rodoviário e ao lado da 1ª Igreja Congregacional de Niterói</p>
+        <p class="text-sm mt-3">
+          <strong>Funcionamento:</strong><br>
+          Seg e Qua: 08h às 18h<br>
+          Sáb: 08h às 16h
+        </p>
+      </div>
+      <button type="button" onclick="selecionarUnidade('niteroi')" class="mt-5 w-full py-2.5 px-4 rounded-xl font-semibold bg-amber-500 text-black hover:opacity-90 transition">
+        Agendar em Niterói
+      </button>
+    </article>
+
+    <!-- São Gonçalo -->
+    <article class="rounded-2xl border p-6 shadow-sm flex flex-col justify-between">
+      <div>
+        <h3 class="text-xl font-bold mb-2">📍 São Gonçalo</h3>
+        <p class="text-sm font-medium">Rua Moreira Façanha, 379 — Rocha, São Gonçalo</p>
+        <p class="text-xs opacity-75 mt-1">Ref.: Próx. à Praça do Rocha / Rua do Colégio Moura e Silva</p>
+        <p class="text-sm mt-3">
+          <strong>Funcionamento:</strong><br>
+          Ter e Qui: 08h às 18h<br>
+          Sáb: 08h às 16h
+        </p>
+      </div>
+      <button type="button" onclick="selecionarUnidade('sao_goncalo')" class="mt-5 w-full py-2.5 px-4 rounded-xl font-semibold bg-amber-500 text-black hover:opacity-90 transition">
+        Agendar em São Gonçalo
+      </button>
+    </article>
+
+    <!-- Maricá -->
+    <article class="rounded-2xl border p-6 shadow-sm flex flex-col justify-between">
+      <div>
+        <h3 class="text-xl font-bold mb-2">📍 Maricá</h3>
+        <p class="text-sm font-medium">Av. Roberto Silveira, 142 — Sala 304, Centro, Maricá</p>
+        <p class="text-xs opacity-75 mt-1">Ref.: Em frente ao Shopping Boulevard, em cima da Caixa Econômica</p>
+        <p class="text-sm mt-3">
+          <strong>Funcionamento:</strong><br>
+          Qui e Sex: 08h às 18h<br>
+          Sáb: 08h às 16h
+        </p>
+      </div>
+      <button type="button" onclick="selecionarUnidade('marica')" class="mt-5 w-full py-2.5 px-4 rounded-xl font-semibold bg-amber-500 text-black hover:opacity-90 transition">
+        Agendar em Maricá
+      </button>
+    </article>
+  </div>
+
+  <!-- Agendamento dinâmico sem custo (v1) -->
+  <div id="agendamento-suh" class="rounded-2xl border p-6 md:p-8 max-w-3xl mx-auto">
+    <h3 class="text-2xl font-bold mb-2">Solicitar Agendamento</h3>
+    <p class="text-sm opacity-80 mb-6">
+      Escolha a unidade, o dia e o horário de preferência. A confirmação final é feita pelo WhatsApp da unidade selecionada.
+    </p>
+
+    <form id="form-agendamento-suh" class="space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="unidade" class="block text-sm font-medium mb-1">Unidade</label>
+          <select id="unidade" required class="w-full rounded-xl border p-2.5 bg-transparent">
+            <option value="niteroi">Niterói (Seg, Qua e Sáb)</option>
+            <option value="sao_goncalo">São Gonçalo (Ter, Qui e Sáb)</option>
+            <option value="marica">Maricá (Qui, Sex e Sáb)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="dia_semana" class="block text-sm font-medium mb-1">Dia de atendimento da unidade</label>
+          <select id="dia_semana" required class="w-full rounded-xl border p-2.5 bg-transparent"></select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="horario" class="block text-sm font-medium mb-1">Horário desejado</label>
+          <select id="horario" required class="w-full rounded-xl border p-2.5 bg-transparent">
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="13:00">13:00 (1h da tarde)</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="nome_cliente" class="block text-sm font-medium mb-1">Seu nome</label>
+          <input id="nome_cliente" type="text" required placeholder="Ex.: Ana Paula" class="w-full rounded-xl border p-2.5 bg-transparent" />
+        </div>
+      </div>
+
+      <div>
+        <label for="servico_cliente" class="block text-sm font-medium mb-1">Serviço ou tipo de cabelo/cacho</label>
+        <input id="servico_cliente" type="text" required placeholder="Ex.: Corte, finalização, tratamento..." class="w-full rounded-xl border p-2.5 bg-transparent" />
+      </div>
+
+      <p id="aviso-unidade" class="text-xs opacity-75"></p>
+
+      <button type="submit" class="w-full py-3 px-6 rounded-xl font-bold bg-amber-500 text-black hover:opacity-90 transition">
+        Enviar solicitação pelo WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Substitua pelos números reais com DDI 55 + DDD + número (ex.: "5521999999999")
+  const UNIDADES_SUH = {
+    niteroi: {
+      nome: "Niterói",
+      endereco: "Rua Visconde do Rio Branco, 305 — Sala 502, Centro",
+      whatsapp: "5521959089869",
+      dias: ["Segunda-feira (08h às 18h)", "Quarta-feira (08h às 18h)", "Sábado (08h às 16h)"]
+    },
+    sao_goncalo: {
+      nome: "São Gonçalo",
+      endereco: "Rua Moreira Façanha, 379 — Rocha, São Gonçalo",
+      whatsapp: "5521959089869",
+      dias: ["Terça-feira (08h às 18h)", "Quinta-feira (08h às 18h)", "Sábado (08h às 16h)"]
+    },
+    marica: {
+      nome: "Maricá",
+      endereco: "Av. Roberto Silveira, 142 — Sala 304, Centro, Maricá",
+      whatsapp: "5521959089869",
+      dias: ["Quinta-feira (08h às 18h)", "Sexta-feira (08h às 18h)", "Sábado (08h às 16h)"]
+    }
+  };
+
+  const selectUnidade = document.getElementById("unidade");
+  const selectDia = document.getElementById("dia_semana");
+  const avisoUnidade = document.getElementById("aviso-unidade");
+  const formSuh = document.getElementById("form-agendamento-suh");
+
+  function atualizarDiasUnidade() {
+    const unidadeKey = selectUnidade.value;
+    const dados = UNIDADES_SUH[unidadeKey];
+    selectDia.innerHTML = "";
+
+    dados.dias.forEach((dia) => {
+      const opt = document.createElement("option");
+      opt.value = dia;
+      opt.textContent = dia;
+      selectDia.appendChild(opt);
+    });
+
+    avisoUnidade.textContent =
+      `Unidade ${dados.nome}: ${dados.endereco}. O horário é enviado como solicitação e confirmado diretamente na agenda da loja.`;
+  }
+
+  function selecionarUnidade(key) {
+    selectUnidade.value = key;
+    atualizarDiasUnidade();
+    document.getElementById("agendamento-suh").scrollIntoView({ behavior: "smooth" });
+  }
+
+  selectUnidade.addEventListener("change", atualizarDiasUnidade);
+  atualizarDiasUnidade();
+
+  formSuh.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const dados = UNIDADES_SUH[selectUnidade.value];
+    const nome = document.getElementById("nome_cliente").value.trim();
+    const servico = document.getElementById("servico_cliente").value.trim();
+    const dia = selectDia.value;
+    const horario = document.getElementById("horario").value;
+
+    const texto = [
+      `Olá! Gostaria de solicitar um agendamento na *Suh Cachos* (${dados.nome}):`,
+      `• *Nome:* ${nome}`,
+      `• *Unidade:* ${dados.nome} — ${dados.endereco}`,
+      `• *Dia:* ${dia}`,
+      `• *Horário desejado:* ${horario}`,
+      `• *Serviço / Cabelo:* ${servico}`,
+      `_Obs.: Solicitação sujeita à confirmação de disponibilidade na agenda da unidade._`
+    ].join("\n");
+
+    const url = `https://wa.me/${dados.whatsapp}?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+</script>
+  
 <!-- DIAGNÓSTICO -->
 <section id="v-diagnostico" class="view space-y-5">
   <div><h2 class="font-serif text-3xl font-bold text-white">Diagnóstico do fio</h2><p class="text-sm text-stone-300">Três perguntas rápidas para sugerir seu protocolo.</p></div>
