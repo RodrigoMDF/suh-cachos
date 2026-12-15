@@ -65,15 +65,13 @@ input[type=date]{color-scheme:dark}
 <header class="sticky top-0 z-40 px-4 sm:px-6 py-3 border-b border-white/10" style="background:rgba(32,8,21,.95)">
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
-      <!-- LOGO NOVA DA SUH CACHOS -->
+      <!-- LOGO OFICIAL SUH CACHOS -->
       <img src="logo.png" alt="Suh Cachos" class="w-11 h-11 object-contain rounded-full border border-ouro-400/30 bg-vinho-950/60 p-0.5 shadow-md">
       <div class="flex flex-col leading-tight">
         <strong class="font-serif text-lg sm:text-xl text-white tracking-wide">Suh Cachos</strong>
         <span class="text-[9px] uppercase tracking-widest text-ouro-300 font-bold">Especialista em Cachos</span>
       </div>
     </div>
-
-
     
     <div class="flex items-center gap-4">
       <nav class="hidden lg:flex items-center gap-1 text-sm font-bold bg-black/40 p-1.5 rounded-full border border-white/10">
@@ -91,97 +89,106 @@ input[type=date]{color-scheme:dark}
 
 <!-- INÍCIO -->
 <section id="v-inicio" class="view on">
-  <div class="grid lg:grid-cols-12 gap-8 items-start">
+  <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
     
-    <!-- Coluna Esquerda: Chamada, Diagnóstico Rápido e Atalhos -->
-    <div class="lg:col-span-6 space-y-6">
-      <div class="text-left flex flex-col items-start">
-        <p class="text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Estúdio especializado em cabelos naturais</p>
-        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-[1.1]">Cachos e crespos com <span class="text-ouro-300">cuidado de especialista</span></h1>
-        <p class="text-stone-200 text-base sm:text-lg mt-3 leading-relaxed">Corte a seco, definição duradoura, cronograma capilar e transição com acolhimento em Niterói, São Gonçalo e Maricá.</p>
-        <span class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs">
-          <svg class="w-3.5 h-3.5 text-ouro-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+    <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
+    <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+      <div class="flex flex-col items-center lg:items-start w-full">
+        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Estúdio especializado em cabelos naturais</p>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] lg:leading-[1.1]">
+          Cachos e crespos com <span class="text-ouro-300">cuidado de especialista</span>
+        </h1>
+        <p class="text-stone-200 text-sm sm:text-base lg:text-lg mt-3 leading-relaxed max-w-md mx-auto lg:mx-0">
+          Corte a seco, definição duradoura, cronograma capilar e transição com acolhimento em Niterói, São Gonçalo e Maricá.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs mx-auto lg:mx-0">
+          <svg class="w-3.5 h-3.5 text-ouro-300" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
           +53 mil seguidoras
         </span>
         
-        <div class="w-full space-y-3 mt-6 sm:flex sm:space-y-0 sm:gap-3.5">
-          <button type="button" data-go="agenda" class="btn b-pri flex-1 py-4 text-base">Agendar meu horário →</button>
-          <button type="button" data-go="diagnostico" class="btn b-gl flex-1 py-3.5 text-sm">✨ Descobrir protocolo ideal</button>
+        <div class="w-full max-w-sm lg:max-w-full space-y-3 mt-6 sm:flex sm:space-y-0 sm:gap-3.5 mx-auto lg:mx-0">
+          <button type="button" data-go="agenda" class="btn b-pri flex-1 py-4 text-base w-full">Agendar meu horário →</button>
+          <button type="button" data-go="diagnostico" class="btn b-gl flex-1 py-3.5 text-sm w-full">✨ Descobrir protocolo ideal</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <!-- Cards de Atalhos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-md sm:max-w-full mx-auto">
         <button type="button" data-go="diagnostico" class="card sm:col-span-2 p-4 text-left flex items-center justify-between gap-3 hover:border-ouro-300/60 transition">
-          <span>
+          <span class="pr-2">
             <span class="block text-xs font-bold text-rosa-300">Consultoria rápida • 3 perguntas</span>
-            <span class="block font-serif text-xl font-bold text-white mt-0.5">Diagnóstico do seu fio</span>
-            <span class="block text-sm text-stone-300 mt-0.5">Receba um protocolo sugerido e já leve para a agenda.</span>
+            <span class="block font-serif text-lg sm:text-xl font-bold text-white mt-0.5">Diagnóstico do seu fio</span>
+            <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Receba um protocolo sugerido e já leve para a agenda.</span>
           </span>
-          <span class="text-ouro-300 p-2.5 bg-white/5 rounded-xl">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <span class="text-ouro-300 p-2 bg-white/5 rounded-xl shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
             </svg>
           </span>
         </button>
         <button type="button" data-go="servicos" class="card p-4 text-left hover:border-ouro-300/60 transition">
           <span class="text-ouro-300 block mb-2">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
             </svg>
           </span>
-          <span class="block font-bold text-white">Serviços</span>
-          <span class="block text-sm text-stone-300 mt-0.5">Corte, cronograma e transição</span>
+          <span class="block font-bold text-white text-sm sm:text-base">Serviços</span>
+          <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Corte, cronograma e transição</span>
         </button>
         <button type="button" data-go="agenda" class="card p-4 text-left hover:border-ouro-300/60 transition">
           <span class="text-ouro-300 block mb-2">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
             </svg>
           </span>
-          <span class="block font-bold text-white">Agenda</span>
-          <span class="block text-sm text-stone-300 mt-0.5">Peça seu horário em 1 toque</span>
+          <span class="block font-bold text-white text-sm sm:text-base">Agenda</span>
+          <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Peça seu horário em 1 toque</span>
         </button>
       </div>
     </div>
 
-    <!-- Coluna Direita: Antes e Depois Reais + Unidades -->
-    <div class="lg:col-span-6 space-y-6">
-      <div class="card p-5">
-        <p class="text-xs font-bold text-ouro-300">Resultados Reais</p>
-        <h2 class="font-serif text-2xl font-bold text-white mb-3">Arraste e compare</h2>
+    <!-- Coluna Direita: Antes & Depois e Unidades -->
+    <div class="lg:col-span-6 space-y-6 w-full max-w-md sm:max-w-full mx-auto">
+      <!-- Arraste e Compare -->
+      <div class="card p-4 sm:p-5">
+        <p class="text-xs font-bold text-ouro-300 uppercase tracking-wider">Resultados Reais</p>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3">Arraste e compare</h2>
         <div id="ba" class="ba" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
           <div class="depois"><span class="chip" style="right:.6rem">Depois da especialista</span></div>
           <div class="antes"><span class="chip" style="left:.6rem">Antes do atendimento</span></div>
           <div class="hd"></div>
         </div>
-        <p class="text-xs text-stone-300 mt-3">Arraste a barra para ver a definição, volume e saúde dos cachos tratados.</p>
+        <p class="text-[11px] sm:text-xs text-stone-300 mt-3 text-center sm:text-left">Arraste a barra para ver a definição, volume e saúde dos cachos tratados.</p>
       </div>
 
-      <div class="space-y-4">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-white mb-1">Nossas unidades</h2>
-          <p class="text-sm text-stone-300">Escolha a unidade para ver endereço, horários e agendar.</p>
+      <!-- Unidades -->
+      <div class="space-y-3.5">
+        <div class="text-center lg:text-left">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mb-1">Nossas unidades</h2>
+          <p class="text-xs sm:text-sm text-stone-300">Escolha a unidade para ver endereço, horários e agendar.</p>
         </div>
         <div id="uniCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         
         <div class="card overflow-hidden" style="border-width:2px">
-          <div class="min-h-[140px] bg-gradient-to-b from-[#661138] via-[#3F0C26] to-[#1C0511] flex flex-col justify-between p-4 relative bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(102,17,56,0.3), rgba(28,5,17,0.95)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80')">
-            <span class="self-start px-2.5 py-1 rounded-full bg-black/65 border border-white/15 text-xs font-bold text-stone-200">Estúdio Suh Cachos</span>
-            <div class="text-center py-2">
-              <span id="uTag" class="inline-block px-3.5 py-1 rounded-full bg-black/70 border border-white/15 text-xs font-bold text-ouro-300"></span>
+          <div class="min-h-[130px] bg-gradient-to-b from-[#661138] via-[#3F0C26] to-[#1C0511] flex flex-col justify-between p-4 relative bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(102,17,56,0.3), rgba(28,5,17,0.95)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80')">
+            <span class="self-start px-2.5 py-1 rounded-full bg-black/65 border border-white/15 text-[10px] sm:text-xs font-bold text-stone-200">Estúdio Suh Cachos</span>
+            <div class="text-center py-1">
+              <span id="uTag" class="inline-block px-3 py-1 rounded-full bg-black/70 border border-white/15 text-[10px] sm:text-xs font-bold text-ouro-300"></span>
             </div>
           </div>
-          <div class="p-5 bg-black/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <span class="text-xs font-bold text-ouro-300 uppercase tracking-wider">Unidade selecionada</span>
-              <h3 id="uTit" class="font-serif text-xl font-bold text-white"></h3>
-              <p id="uEnd" class="text-sm font-semibold text-stone-100"></p>
-              <p id="uRef" class="text-xs text-rosa-300"></p>
-              <p id="uHor" class="text-xs text-stone-300 pt-0.5"></p>
+          <div class="p-4 sm:p-5 bg-black/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-left">
+              <span class="text-[10px] font-bold text-ouro-300 uppercase tracking-wider">Unidade selecionada</span>
+              <h3 id="uTit" class="font-serif text-lg sm:text-xl font-bold text-white"></h3>
+              <p id="uEnd" class="text-xs sm:text-sm font-semibold text-stone-100"></p>
+              <p id="uRef" class="text-[11px] text-rosa-300"></p>
+              <p id="uHor" class="text-[11px] text-stone-300 pt-0.5"></p>
             </div>
-            <div class="flex flex-col sm:items-end gap-2 shrink-0">
-              <button type="button" data-go="agenda" class="btn b-pri px-4 py-2.5 text-xs sm:text-sm">Agendar nesta unidade →</button>
-              <a id="uMap" href="#" target="_blank" rel="noopener" class="btn b-gl px-4 py-2 text-xs">Ver rota no Google ↗</a>
+            <div class="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+              <button type="button" data-go="agenda" class="btn b-pri px-4 py-2.5 text-xs sm:text-sm w-full">Agendar nesta unidade →</button>
+              <a id="uMap" href="#" target="_blank" rel="noopener" class="btn b-gl px-4 py-2 text-xs w-full">Ver rota no Google ↗</a>
             </div>
           </div>
         </div>
