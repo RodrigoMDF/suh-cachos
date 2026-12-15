@@ -46,13 +46,15 @@ body.paused .pt,body.paused .rays{animation-play-state:paused}
 select.in option{background:#2B0B1D}
 input[type=date]{color-scheme:dark}
 :focus-visible{outline:3px solid #E4C690;outline-offset:2px}
+
+/* Estilos do Antes e Depois corrigidos */
 .ba{position:relative;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--p:50%;user-select:none}
-.ba>div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background-size:cover;background-position:center}
-.ba .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0);background-image:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&h=600&q=80')}
-.ba .depois{background-image:url('https://images.unsplash.com/photo-1595959183075-c1d09e77b047?auto=format&fit=crop&w=800&h=600&q=80')}
-.ba .hd{inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:#fff;display:block}
-.ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:9999px;background:#fff;color:#661138;display:grid;place-items:center;font-weight:800}
-.chip{position:absolute;top:.6rem;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .75rem;border-radius:9999px}
+.ba>div{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;width:100%;height:100%}
+.ba .depois{background-image:url('https://images.unsplash.com/photo-1595959183075-c1d09e77b047?auto=format&fit=crop&w=1200&h=900&q=80')}
+.ba .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0);background-image:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&h=900&q=80');z-index:2}
+.ba .hd{position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:#fff;z-index:10;pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,0.5)}
+.ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:9999px;background:#fff;color:#661138;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,0.35);border:2px solid #E4C690}
+.chip{position:absolute;top:.75rem;background:rgba(21,5,16,0.85);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .75rem;border-radius:9999px;z-index:20}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -156,8 +158,12 @@ input[type=date]{color-scheme:dark}
         <p class="text-xs font-bold text-ouro-300 uppercase tracking-wider">Resultados Reais</p>
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3">Arraste e compare</h2>
         <div id="ba" class="ba" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <div class="depois"><span class="chip" style="right:.6rem">Depois da especialista</span></div>
-          <div class="antes"><span class="chip" style="left:.6rem">Antes do atendimento</span></div>
+          <div class="depois">
+            <span class="chip" style="right:.6rem">Depois da especialista</span>
+          </div>
+          <div class="antes">
+            <span class="chip" style="left:.6rem">Antes do atendimento</span>
+          </div>
           <div class="hd"></div>
         </div>
         <p class="text-[11px] sm:text-xs text-stone-300 mt-3 text-center sm:text-left">Arraste a barra para ver a definição, volume e saúde dos cachos tratados.</p>
@@ -253,8 +259,8 @@ input[type=date]{color-scheme:dark}
 const WPP="5521987966092",NOME="Suh Cachos",K="suh_v1";
 const ROTAS=["inicio","diagnostico","servicos","agenda"];
 const FOTOS={
-  antes:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&h=600&q=80",
-  depois:"https://images.unsplash.com/photo-1595959183075-c1d09e77b047?auto=format&fit=crop&w=800&h=600&q=80"
+  antes:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&h=900&q=80",
+  depois:"https://images.unsplash.com/photo-1595959183075-c1d09e77b047?auto=format&fit=crop&w=1200&h=900&q=80"
 };
 const I=p=>`<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const DOCK=[["inicio","Início",'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["diagnostico","Diagnóstico",'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>'],["servicos","Serviços",'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'],["agenda","Agenda",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>']];
@@ -333,8 +339,6 @@ $("servs").innerHTML=SERV.map(s=>`<article class="card p-4 flex items-center jus
 $("agData").value=$("agData").min=hojeISO();
 $("agUni").onchange=e=>{S.uni=e.target.value;persist();renderUni()};
 $("agServ").onchange=e=>{S.serv=e.target.value;persist();renderResumo()};
-{const a=$("ba").querySelector(".antes"),d=$("ba").querySelector(".depois");
- if(FOTOS.antes)a.style.backgroundImage=`url(${FOTOS.antes})`;if(FOTOS.depois)d.style.backgroundImage=`url(${FOTOS.depois})`}
 
 /* ===== Unidade e resumo ===== */
 function renderUni(){
