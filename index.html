@@ -48,27 +48,16 @@ input[type=date]{color-scheme:dark}
 
 /* Estilos do Antes e Depois */
 .ba{position:relative;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--p:50%;user-select:none}
-.ba>div{position:absolute;inset:0;background-size:cover;background-position:center 65%;background-repeat:no-repeat;width:100%;height:100%}
+.ba>div{position:absolute;inset:0;background-size:cover;background-position:center 20%;background-repeat:no-repeat;width:100%;height:100%}
 .ba .depois{background-image:url('depois.jpg')}
 .ba .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0);background-image:url('antes.jpg');z-index:2}
 .ba .hd{position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:#fff;z-index:10;pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,0.5)}
 .ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:9999px;background:#fff;color:#661138;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,0.35);border:2px solid #E4C690}
 .chip{position:absolute;top:.75rem;background:rgba(21,5,16,0.85);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .75rem;border-radius:9999px;z-index:20}
 
-/* Estilos do Carrossel de Vídeos */
-.v-carousel-wrap{position:relative;max-width:340px;margin:0 auto}
-.v-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:1.25rem;scrollbar-width:none;border:1px solid rgba(197,139,54,.3);box-shadow:0 12px 30px rgba(0,0,0,.55);background:#000}
-.v-carousel::-webkit-scrollbar{display:none}
-.v-slide{min-width:100%;scroll-snap-align:start;position:relative;background:#000}
-.v-slide video{width:100%;aspect-ratio:9/16;max-height:520px;display:block;object-fit:cover}
-.v-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:9999px;background:rgba(21,5,16,.85);border:1px solid rgba(228,198,144,.45);color:#E4C690;display:grid;place-items:center;font-size:20px;font-weight:800;cursor:pointer;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.5);transition:background .15s,transform .15s}
-.v-btn:hover{background:rgba(160,63,120,.95);color:#fff}
-.v-btn:active{transform:translateY(-50%) scale(.94)}
-.v-btn.prev{left:-12px}
-.v-btn.next{right:-12px}
-.v-dots{display:flex;justify-content:center;gap:.5rem;margin-top:.85rem}
-.v-dot{width:8px;height:8px;border-radius:9999px;background:rgba(255,255,255,.25);border:none;padding:0;cursor:pointer;transition:all .2s}
-.v-dot.active{width:24px;background:#E4C690}
+/* Vídeo Único de Resultados */
+.v-single-wrap{max-width:340px;margin:0 auto;border-radius:1.25rem;overflow:hidden;border:1px solid rgba(197,139,54,.3);box-shadow:0 12px 30px rgba(0,0,0,.55);background:#000}
+.v-single-wrap video{width:100%;aspect-ratio:9/16;max-height:520px;display:block;object-fit:cover}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -86,7 +75,7 @@ input[type=date]{color-scheme:dark}
         <span class="text-[9px] uppercase tracking-widest text-ouro-300 font-bold">Especialista em Cachos</span>
       </div>
     </div>
-    
+
     <div class="flex items-center gap-4">
       <nav class="hidden lg:flex items-center gap-1 text-sm font-bold bg-black/40 p-1.5 rounded-full border border-white/10">
         <button type="button" data-go="inicio" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Início</button>
@@ -104,7 +93,7 @@ input[type=date]{color-scheme:dark}
 <!-- INÍCIO -->
 <section id="v-inicio" class="view on">
   <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-    
+
     <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
     <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
       <div class="flex flex-col items-center lg:items-start w-full">
@@ -121,7 +110,7 @@ input[type=date]{color-scheme:dark}
           </svg>
           +53 mil seguidoras
         </span>
-        
+
         <div class="w-full max-w-sm lg:max-w-full space-y-3 mt-6 sm:flex sm:space-y-0 sm:gap-3.5 mx-auto lg:mx-0">
           <button type="button" data-go="agenda" class="btn b-pri flex-1 py-4 text-base w-full">Agendar meu horário →</button>
           <button type="button" data-go="diagnostico" class="btn b-gl flex-1 py-3.5 text-sm w-full">✨ Descobrir protocolo ideal</button>
@@ -188,7 +177,7 @@ input[type=date]{color-scheme:dark}
           <p class="text-xs sm:text-sm text-stone-300">Escolha a unidade para ver endereço, horários e agendar.</p>
         </div>
         <div id="uniCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-        
+
         <div class="card overflow-hidden" style="border-width:2px">
           <div class="min-h-[130px] bg-gradient-to-b from-[#661138] via-[#3F0C26] to-[#1C0511] flex flex-col justify-between p-4 relative bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(102,17,56,0.3), rgba(28,5,17,0.95)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80')">
             <span class="self-start px-2.5 py-1 rounded-full bg-black/65 border border-white/15 text-[10px] sm:text-xs font-bold text-stone-200">Estúdio Suh Cachos</span>
@@ -230,51 +219,21 @@ input[type=date]{color-scheme:dark}
 
   </div>
 
-  <!-- CARROSSEL DE VÍDEOS & DEPOIMENTOS -->
+  <!-- VÍDEO DE RESULTADOS & DEPOIMENTOS -->
   <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start mt-10 pt-8 border-t border-white/10">
-    <!-- Carrossel de Vídeos -->
+    <!-- Vídeo Consolidado -->
     <div class="lg:col-span-6 space-y-4 text-center">
       <div>
         <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300">Transformações em Vídeo</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Resultados Reais</h2>
-        <p class="text-xs sm:text-sm text-stone-300 mt-1">Deslize ou use as setas para assistir aos atendimentos do estúdio.</p>
+        <p class="text-xs sm:text-sm text-stone-300 mt-1">Assista ao compilado de atendimentos e depoimentos do estúdio.</p>
       </div>
 
-      <div class="v-carousel-wrap">
-        <button type="button" class="v-btn prev" onclick="moverCarrossel(-1)" aria-label="Vídeo anterior">&#10094;</button>
-        <div class="v-carousel" id="videoCarousel">
-          <div class="v-slide">
-            <video controls playsinline preload="metadata">
-              <source src="video1.mp4" type="video/mp4">
-              Seu navegador não suporta vídeo.
-            </video>
-          </div>
-          <div class="v-slide">
-            <video controls playsinline preload="metadata">
-              <source src="video2.mp4" type="video/mp4">
-              Seu navegador não suporta vídeo.
-            </video>
-          </div>
-          <div class="v-slide">
-            <video controls playsinline preload="metadata">
-              <source src="video3.mp4" type="video/mp4">
-              Seu navegador não suporta vídeo.
-            </video>
-          </div>
-          <div class="v-slide">
-            <video controls playsinline preload="metadata">
-              <source src="video4.mp4" type="video/mp4">
-              Seu navegador não suporta vídeo.
-            </video>
-          </div>
-        </div>
-        <button type="button" class="v-btn next" onclick="moverCarrossel(1)" aria-label="Próximo vídeo">&#10095;</button>
-      </div>
-      <div class="v-dots" id="videoDots" aria-label="Indicadores do carrossel">
-        <button type="button" class="v-dot active" onclick="irParaSlide(0)" aria-label="Ir para vídeo 1"></button>
-        <button type="button" class="v-dot" onclick="irParaSlide(1)" aria-label="Ir para vídeo 2"></button>
-        <button type="button" class="v-dot" onclick="irParaSlide(2)" aria-label="Ir para vídeo 3"></button>
-        <button type="button" class="v-dot" onclick="irParaSlide(3)" aria-label="Ir para vídeo 4"></button>
+      <div class="v-single-wrap">
+        <video id="resultadosVideo" controls autoplay loop muted playsinline preload="metadata">
+          <source src="resultados.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
       </div>
     </div>
 
@@ -606,40 +565,6 @@ $("agForm").addEventListener("submit",e=>{
  ba.addEventListener("pointerup",()=>on=false);
  ba.addEventListener("pointercancel",()=>on=false);
  ba.addEventListener("keydown",e=>{const v=+ba.getAttribute("aria-valuenow");if(e.key==="ArrowLeft")set(v-5);if(e.key==="ArrowRight")set(v+5)});
-}
-
-/* ===== Carrossel de Vídeos ===== */
-function pausarVideos(){
- const c=$("videoCarousel");
- if(c)c.querySelectorAll("video").forEach(v=>v.pause());
-}
-function atualizarDots(idx){
- $$(".v-dot").forEach((d,i)=>d.classList.toggle("active",i===idx));
-}
-function irParaSlide(idx){
- const c=$("videoCarousel");
- if(!c)return;
- pausarVideos();
- c.scrollTo({left:idx*c.clientWidth,behavior:"smooth"});
- atualizarDots(idx);
-}
-function moverCarrossel(dir){
- const c=$("videoCarousel");
- if(!c)return;
- const w=c.clientWidth||1;
- const total=c.querySelectorAll(".v-slide").length;
- let idx=Math.round(c.scrollLeft/w)+dir;
- if(idx<0)idx=total-1;
- if(idx>=total)idx=0;
- irParaSlide(idx);
-}
-{const c=$("videoCarousel");
- if(c){
-  c.addEventListener("scroll",()=>{
-   const w=c.clientWidth||1;
-   atualizarDots(Math.round(c.scrollLeft/w));
-  },{passive:true});
- }
 }
 
 /* ===== Efeitos leves ===== */
