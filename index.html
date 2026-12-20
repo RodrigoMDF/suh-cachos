@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suh Cachos | Especialista em Cachos e Crespos • São Gonçalo, Niterói e Maricá</title>
-<meta name="description" content="Corte a seco, definição, cronograma capilar e transição para cabelos cacheados e crespos em Niterói, São Gonçalo e Maricá. Descubra seu protocolo e agende pelo WhatsApp.">
-<meta name="robots" content="noindex,nofollow"><!-- PRÉVIA: remover esta linha ao publicar de verdade -->
+<meta name="description" content="Soltura dos cachos, corte especializado, mechas, coloração, protocolos de tratamento e transição em Niterói, São Gonçalo e Maricá. Descubra seu protocolo e agende pelo WhatsApp.">
 <meta name="theme-color" content="#2B0B1D">
 <meta property="og:title" content="Suh Cachos | Cachos e Crespos">
 <meta property="og:description" content="Descubra seu protocolo e agende pelo WhatsApp.">
@@ -47,7 +46,7 @@ select.in option{background:#2B0B1D}
 input[type=date]{color-scheme:dark}
 :focus-visible{outline:3px solid #E4C690;outline-offset:2px}
 
-/* Estilos do Antes e Depois corrigidos */
+/* Estilos do Antes e Depois */
 .ba{position:relative;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--p:50%;user-select:none}
 .ba>div{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;width:100%;height:100%}
 .ba .depois{background-image:url('https://images.unsplash.com/photo-1595959183075-c1d09e77b047?auto=format&fit=crop&w=1200&h=900&q=80')}
@@ -62,8 +61,6 @@ input[type=date]{color-scheme:dark}
 <div class="bg"></div><div class="rays"></div><div id="pts" aria-hidden="true"></div>
 
 <div class="relative z-10">
-<div class="bg-black/50 border-b border-white/10 text-stone-300 text-center text-xs py-1.5 px-3">Prévia demonstrativa • <span class="text-ouro-300 font-bold">RD Digital</span> para Suh Cachos • textos e valores de exemplo</div>
-
 <header class="sticky top-0 z-40 px-4 sm:px-6 py-3 border-b border-white/10" style="background:rgba(32,8,21,.95)">
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
@@ -101,7 +98,7 @@ input[type=date]{color-scheme:dark}
           Cachos e crespos com <span class="text-ouro-300">cuidado de especialista</span>
         </h1>
         <p class="text-stone-200 text-sm sm:text-base lg:text-lg mt-3 leading-relaxed max-w-md mx-auto lg:mx-0">
-          Corte a seco, definição duradoura, cronograma capilar e transição com acolhimento em Niterói, São Gonçalo e Maricá.
+          Soltura dos cachos, corte especializado, protocolos de tratamento e transição com acolhimento em Niterói, São Gonçalo e Maricá.
         </p>
         <span class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs mx-auto lg:mx-0">
           <svg class="w-3.5 h-3.5 text-ouro-300" fill="currentColor" viewBox="0 0 20 20">
@@ -137,7 +134,7 @@ input[type=date]{color-scheme:dark}
             </svg>
           </span>
           <span class="block font-bold text-white text-sm sm:text-base">Serviços</span>
-          <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Corte, cronograma e transição</span>
+          <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Tabela completa e pacotes</span>
         </button>
         <button type="button" data-go="agenda" class="card p-4 text-left hover:border-ouro-300/60 transition">
           <span class="text-ouro-300 block mb-2">
@@ -198,6 +195,19 @@ input[type=date]{color-scheme:dark}
             </div>
           </div>
         </div>
+
+        <!-- Central de Atendimento Única -->
+        <div class="card p-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-ouro-300">WhatsApp (3 unidades)</p>
+            <a href="https://wa.me/5521987977792?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Suh%20Cachos%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-ouro-300 transition">(21) 98797-7792</a>
+          </div>
+          <div class="hidden sm:block h-7 w-px bg-white/15"></div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-ouro-300">Telefone Fixo</p>
+            <a href="tel:+552137098070" class="text-sm font-bold text-white hover:text-ouro-300 transition">(21) 3709-8070</a>
+          </div>
+        </div>
       </div>
 
       <button type="button" id="shareBtn" data-share class="btn b-gl w-full py-3 text-sm">Compartilhar com uma amiga</button>
@@ -220,9 +230,8 @@ input[type=date]{color-scheme:dark}
   <div class="flex items-end justify-between gap-3">
     <div>
       <h2 class="font-serif text-3xl font-bold text-white">Nossos serviços</h2>
-      <p class="text-sm text-stone-300">Toque para agendar.</p>
+      <p class="text-sm text-stone-300">Escolha o procedimento e toque para agendar.</p>
     </div>
-    <span class="text-xs text-stone-300 shrink-0">Valores ilustrativos</span>
   </div>
   <div id="servs" class="space-y-3"></div>
 </section>
@@ -231,7 +240,7 @@ input[type=date]{color-scheme:dark}
 <section id="v-agenda" class="view max-w-2xl mx-auto space-y-5">
   <div>
     <h2 class="font-serif text-3xl font-bold text-white">Solicitar meu horário</h2>
-    <p class="text-sm text-stone-300">Sua mensagem segue pronta para o WhatsApp da Suelen.</p>
+    <p class="text-sm text-stone-300">Sua mensagem segue pronta para o WhatsApp da Suh Cachos.</p>
   </div>
   <div id="resumo" class="card p-4"></div>
   <form id="agForm" class="card p-6 space-y-4">
@@ -248,14 +257,35 @@ input[type=date]{color-scheme:dark}
     <p class="text-xs text-stone-300">Solicitação sujeita à confirmação de disponibilidade na agenda da unidade.</p>
     <button type="submit" class="btn b-pri w-full py-4 text-base">Confirmar horário no WhatsApp</button>
   </form>
-  <p class="text-center text-xs text-stone-300">Prévia demonstrativa • RD Digital</p>
 </section>
 </main>
+
+<!-- RODAPÉ -->
+<footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-12 pt-8 pb-6 border-t border-white/10 text-center space-y-3">
+  <p class="font-serif text-lg font-bold text-white">Suh Cachos</p>
+  <p class="text-xs sm:text-sm text-stone-300">
+    WhatsApp: <a href="https://wa.me/5521987977792" target="_blank" rel="noopener noreferrer" class="text-ouro-300 font-semibold hover:underline">(21) 98797-7792</a>
+    &nbsp;•&nbsp;
+    Fixo: <a href="tel:+552137098070" class="text-ouro-300 font-semibold hover:underline">(21) 3709-8070</a>
+  </p>
+  <div>
+    <a href="https://www.instagram.com/suhcachos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-stone-200 hover:border-ouro-300/60 hover:text-white transition">
+      <svg class="w-4 h-4 text-rosa-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span>@suhcachos</span>
+    </a>
+  </div>
+  <p class="text-[11px] text-stone-400 pt-1">SUELEN BARBARA DE SOUZA DANTAS LTDA — CNPJ 59.759.810/0001-79</p>
+  <p class="text-[11px] text-stone-500">© 2026 Suh Cachos • Desenvolvido por <span class="text-ouro-300/80 font-semibold">RD Digital</span></p>
+</footer>
 
 <nav id="dock" aria-label="Navegação principal" class="dock lg:hidden fixed left-4 right-4 z-50 max-w-md mx-auto rounded-3xl p-2 flex" style="bottom:calc(1rem + env(safe-area-inset-bottom))"></nav>
 
 <!-- Botão Flutuante WhatsApp - Suh Cachos -->
-<a href="https://wa.me/5521987966092?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Suh%20Cachos%20e%20gostaria%20de%20agendar!"
+<a href="https://wa.me/5521987977792?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Suh%20Cachos%20e%20gostaria%20de%20agendar!"
    target="_blank" rel="noopener noreferrer"
    aria-label="Falar no WhatsApp"
    style="position:fixed;bottom:108px;right:18px;z-index:45;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.45);text-decoration:none;">
@@ -284,7 +314,7 @@ input[type=date]{color-scheme:dark}
 </div>
 
 <script>
-const WPP="5521987966092",NOME="Suh Cachos",K="suh_v1";
+const WPP="5521987977792",NOME="Suh Cachos",K="suh_v2";
 const ROTAS=["inicio","diagnostico","servicos","agenda"];
 const FOTOS={
   antes:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&h=900&q=80",
@@ -322,26 +352,45 @@ const UNI={
   maps:"https://www.google.com/maps/search/?api=1&query=Av+Roberto+Silveira+142+Centro+Marica+RJ"
  }
 };
+
+const ICON_SPARK=`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c.173-.439.817-.439.99 0l1.458 3.693a1 1 0 00.95.69h3.956c.475 0 .673.611.288.892l-3.202 2.33a1 1 0 00-.364 1.118l1.225 3.634c.145.43-.35.79-.73.513l-3.203-2.33a1 1 0 00-1.175 0l-3.203 2.33c-.38.277-.874-.083-.73-.513l1.225-3.634a1 1 0 00-.364-1.118L2.012 8.774c-.385-.281-.187-.892.288-.892h3.956a1 1 0 00.95-.69l1.458-3.693z"/></svg>`;
+const ICON_DROP=`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4 5-6 8.2-6 11a6 6 0 0012 0c0-2.8-2-6-6-11z"/></svg>`;
+const ICON_SCIS=`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-3 0h-3m3 0a2.25 2.25 0 002.25-2.25V13.5M9 16.5a2.25 2.25 0 01-2.25-2.25V13.5M12 13.5V9m0 0h2.25m-2.25 0H9.75"/></svg>`;
+
 const SERV=[
- {id:"corte",e:`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-3 0h-3m3 0a2.25 2.25 0 002.25-2.25V13.5M9 16.5a2.25 2.25 0 01-2.25-2.25V13.5M12 13.5V9m0 0h2.25m-2.25 0H9.75"/></svg>`,n:"Corte especializado a seco + finalização",d:"Formato personalizado, respeitando o encolhimento de cada mecha.",p:"R$ 130"},
- {id:"cron",e:`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.656 48.656 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3M4.5 12l-3-3m3 3l3-3"/></svg>`,n:"Cronograma capilar + fitagem",d:"Hidratação, nutrição ou reconstrução conforme a necessidade do fio.",p:"R$ 150"},
- {id:"combo",e:`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c.173-.439.817-.439.99 0l1.458 3.693a1 1 0 00.95.69h3.956c.475 0 .673.611.288.892l-3.202 2.33a1 1 0 00-.364 1.118l1.225 3.634c.145.43-.35.79-.73.513l-3.203-2.33a1 1 0 00-1.175 0l-3.203 2.33c-.38.277-.874-.083-.73-.513l1.225-3.634a1 1 0 00-.364-1.118L2.012 8.774c-.385-.281-.187-.892.288-.892h3.956a1 1 0 00.95-.69l1.458-3.693z"/></svg>`,n:"Combo revitalização total",d:"Avaliação, corte a seco, tratamento profundo e definição.",p:"R$ 220",tag:"Mais completo"},
- {id:"trans",e:`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925-3.546 5.974 5.974 0 01-2.133 1.28A3.75 3.75 0 0012 18z"/></svg>`,n:"Transição capilar / big chop acolhedor",d:"Corte libertador ou texturização em duas texturas, com orientação para o cuidado em casa.",p:"R$ 160"},
- {id:"aval",e:`<svg class="w-5 h-5 text-ouro-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z"/></svg>`,n:"Avaliação capilar personalizada",d:"Análise do fio e plano de cuidados.",p:"Consulte"}
+ {id:"soltura",e:ICON_SPARK,n:"Soltura dos cachos",d:"Procedimento químico que suaviza a curvatura dos fios, reduz o fator encolhimento e facilita a rotina de cuidados, preservando a identidade dos cachos.",p:"R$ 180,00"},
+ {id:"corte",e:ICON_SCIS,n:"Corte",d:"Corte especializado para valorizar o formato, movimento e definição natural dos seus fios.",p:"R$ 150,00"},
+ {id:"mechas_curta",e:ICON_SPARK,n:"Mechas (curta)",d:"Iluminação personalizada para cabelos curtos com foco na saúde da fibra.",p:"R$ 450,00"},
+ {id:"mechas_media",e:ICON_SPARK,n:"Mechas (média)",d:"Iluminação personalizada para cabelos médios com foco na saúde da fibra.",p:"R$ 550,00"},
+ {id:"mechas_longa",e:ICON_SPARK,n:"Mechas (longa)",d:"Iluminação personalizada para cabelos longos com foco na saúde da fibra.",p:"R$ 650,00"},
+ {id:"coloracao",e:ICON_DROP,n:"Coloração",d:"Cobertura e mudança de tom respeitando a estrutura dos cachos e crespos.",p:"A partir de R$ 180,00"},
+ {id:"clareamento",e:ICON_SPARK,n:"Clareamento",d:"Técnica de clareamento sob medida para realçar o brilho e a identidade do fio.",p:"A partir de R$ 350,00"},
+ {id:"tonalizacao",e:ICON_DROP,n:"Tonalização",d:"Realce de cor, brilho e neutralização de tons indesejados.",p:"R$ 140,00"},
+ {id:"hidra",e:ICON_DROP,n:"💧 Protocolo Hidra Mais",d:"Promove reposição hídrica, proporcionando mais maciez, leveza e hidratação aos fios.",p:"R$ 105,00",tag:"Tratamento"},
+ {id:"nutri",e:ICON_DROP,n:"🌿 Protocolo Nutriterapia",d:"Promove reposição lipídica, ajudando a combater o ressecamento, controlar o frizz e proporcionar mais brilho e definição.",p:"R$ 125,00",tag:"Tratamento"},
+ {id:"forca",e:ICON_SPARK,n:"✨ Protocolo Força",d:"Auxilia na reconstrução e no fortalecimento dos fios fragilizados, contribuindo para recuperar sua resistência.",p:"R$ 140,00",tag:"Tratamento"},
+ {id:"densidade",e:ICON_SPARK,n:"💎 Protocolo Densidade",d:"Promove reposição de massa capilar, ajudando a devolver corpo, resistência e densidade aos fios.",p:"R$ 125,00",tag:"Tratamento"},
+ {id:"equilibrio",e:ICON_DROP,n:"🌸 Protocolo Equilíbrio",d:"Tratamento de acidificação que auxilia no equilíbrio do pH, no controle da porosidade e na melhora da textura dos cabelos.",p:"R$ 180,00",tag:"Tratamento"},
+ {id:"detox",e:ICON_DROP,n:"🍃 Protocolo Detox",d:"Promove uma limpeza profunda, auxiliando na remoção do acúmulo de resíduos e preparando os fios para receber os cuidados necessários.",p:"R$ 150,00",tag:"Tratamento"},
+ {id:"ritual",e:ICON_SPARK,n:"Ritual Suh Cachos",d:"Pacote com 4 protocolos de tratamento capilar, selecionados após uma avaliação personalizada, de acordo com as necessidades do seu cabelo.",p:"R$ 450,00",tag:"Mais completo"},
+ {id:"pacote_soltura_corte",e:ICON_SPARK,n:"Pacote: Soltura + tratamento pós-química + corte",d:"Transformação completa com cuidado pós-química e corte especializado.",p:"R$ 325,00",tag:"Pacote"},
+ {id:"pacote_soltura_ton",e:ICON_SPARK,n:"Pacote: Soltura dos cachos + tonalização",d:"Suaviza a curvatura e já renova o brilho e a cor dos fios.",p:"R$ 260,00",tag:"Pacote"},
+ {id:"corte_combo",e:ICON_SCIS,n:"Corte Combo (corte com tratamento)",d:"Corte especializado acompanhado de protocolo de tratamento para definição máxima.",p:"R$ 225,00",tag:"Pacote"}
 ];
+
 const QUIZ=[
  {k:"curv",q:"Qual é a curvatura do seu fio?",o:[["ond","〰️","Ondulado","2A • 2B • 2C"],["cac","🌀","Cacheado","3A • 3B • 3C"],["cre","☁️","Crespo","4A • 4B • 4C"],["tra","🌱","Em transição","química saindo"]]},
  {k:"est",q:"Como está o fio hoje?",o:[["sec","🏜️","Ressecado","opaco e áspero"],["que","✂️","Quebradiço","pontas abertas"],["oleo","💧","Oleoso na raiz","pontas secas"],["ok","🌿","Saudável","só manter"]]},
- {k:"met",q:"O que você quer agora?",o:[["def","🌀","Definição","cachos marcados"],["vol","☁️","Volume e forma","corte e modelagem"],["tra","🌱","Mudança","transição ou big chop"],["cui","💆‍♀️","Cuidar do fio","tratamento"]]}
+ {k:"met",q:"O que você quer agora?",o:[["def","🌀","Definição","cachos marcados"],["vol","☁️","Volume e forma","corte e modelagem"],["tra","🌱","Mudança","soltura ou corte"],["cui","💆‍♀️","Cuidar do fio","tratamento"]]}
 ];
 const CURV={
  ond:{t:"Corte a seco leve + hidronutrição sem pesar",d:"Para fios ondulados (2A–2C): devolve movimento, reduz o frizz e valoriza a definição da raiz às pontas com finalização leve."},
  cac:{t:"Corte em camadas + nutrição e fitagem",d:"Para cachos definidos (3A–3C): reposição de óleos vegetais, controle de porosidade e definição que dura."},
  cre:{t:"Umectação profunda + reconstrução e volume",d:"Para fios crespos (4A–4C): nutrição para evitar quebra, maciez e volume estruturado."},
- tra:{t:"Acolhimento na transição + texturização ou big chop",d:"Para quem está deixando a química: corte libertador ou harmonização das duas texturas, com carinho."}
+ tra:{t:"Acolhimento na transição + cuidado personalizado",d:"Para quem está deixando a química: harmonização das duas texturas ou corte libertador, com carinho."}
 };
-const EST={sec:"Fio ressecado: priorize hidratação e umectação.",que:"Fio quebradiço: reconstrução vem antes de química e calor.",oleo:"Raiz oleosa: limpeza leve na raiz e nutrição só nos comprimentos.",ok:"Fio saudável: foco em manutenção e finalização."};
-const svcFor=a=>a.curv==="tra"||a.met==="tra"?"trans":a.met==="cui"?"cron":(a.est==="sec"||a.est==="que")?"combo":"corte";
+const EST={sec:"Fio ressecado: priorize hidratação e nutriterapia.",que:"Fio quebradiço: reconstrução (Protocolo Força) vem antes de química e calor.",oleo:"Raiz oleosa: limpeza profunda (Protocolo Detox) e nutrição só nos comprimentos.",ok:"Fio saudável: foco em manutenção e finalização."};
+const svcFor=a=>a.curv==="tra"||a.met==="tra"?"soltura":a.met==="cui"?"ritual":(a.est==="sec"||a.est==="que")?"corte_combo":"corte";
 const lab=(k,v)=>QUIZ.find(q=>q.k===k).o.find(o=>o[0]===v)[2];
 
 const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s);
@@ -351,9 +400,9 @@ const dataBR=iso=>iso.split("-").reverse().join("/");
 const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const wpp=t=>{const u=`https://wa.me/${WPP}?text=${encodeURIComponent(t)}`,w=open(u,"_blank");w?w.opener=null:location.href=u};
 
-let S=Object.assign({uni:"niteroi",serv:"combo",dg:null},store.get(K)||{});
+let S=Object.assign({uni:"niteroi",serv:"corte_combo",dg:null},store.get(K)||{});
 if(!UNI[S.uni])S.uni="niteroi";
-if(!SERV.some(s=>s.id===S.serv))S.serv="combo";
+if(!SERV.some(s=>s.id===S.serv))S.serv="corte_combo";
 if(S.dg&&!(S.dg.curv in CURV&&S.dg.est in EST))S.dg=null;
 const persist=()=>store.set(K,S);
 let turno=0,qz={i:S.dg?QUIZ.length:0,a:S.dg||{}};
@@ -361,7 +410,7 @@ let turno=0,qz={i:S.dg?QUIZ.length:0,a:S.dg||{}};
 /* ===== Estrutura ===== */
 $("dock").innerHTML=DOCK.map(([r,l,p])=>`<button type="button" id="dock-${r}" data-go="${r}" class="tab flex-1 py-2.5 rounded-2xl flex flex-col items-center gap-1 text-stone-200">${I(p)}<span class="text-xs font-bold">${l}</span></button>`).join("");
 $("agUni").innerHTML=Object.entries(UNI).map(([k,u])=>`<option value="${k}">${u.n}</option>`).join("");
-$("agServ").innerHTML=SERV.map(s=>`<option value="${s.id}">${s.n}</option>`).join("");
+$("agServ").innerHTML=SERV.map(s=>`<option value="${s.id}">${s.n} (${s.p})</option>`).join("");
 $("turnos").innerHTML=TURNOS.map((t,i)=>`<button type="button" class="sel btn b-gl py-3 text-xs" data-turno="${i}" aria-pressed="${i===turno}">${["☀️ Manhã","🌤️ Tarde","✨ Fim de tarde"][i]}</button>`).join("");
 $("servs").innerHTML=SERV.map(s=>`<article class="card p-4 flex items-center justify-between gap-3"><div class="flex gap-3 items-start min-w-0">${s.e}<div class="min-w-0"><h3 class="font-serif text-base font-bold text-white">${s.n}</h3><p class="text-sm text-stone-300 mt-0.5">${s.d}</p>${s.tag?`<span class="inline-block mt-1.5 text-xs font-bold text-rosa-300 bg-rosa-500/15 px-2 py-0.5 rounded-full">${s.tag}</span>`:""}</div></div><div class="shrink-0 text-right space-y-2"><div class="text-sm font-extrabold text-ouro-300">${s.p}</div><button type="button" data-serv="${s.id}" class="btn b-pri px-4 py-2 text-xs" style="min-height:40px">Agendar</button></div></article>`).join("");
 $("agData").value=$("agData").min=hojeISO();
@@ -384,7 +433,7 @@ function renderUni(){
 }
 function renderResumo(){
  const s=SERV.find(x=>x.id===S.serv),d=S.dg,u=UNI[S.uni];
- $("resumo").innerHTML=`<span class="text-xs font-bold text-ouro-300">Seu pedido</span><p class="text-white font-semibold mt-1">${s.n}</p><p class="text-sm text-stone-300">Unidade ${u.n} • ${u.end}${d?` • ${lab("curv",d.curv)}`:""}</p>${d?"":`<button type="button" data-go="diagnostico" class="text-sm font-bold text-ouro-300 underline mt-2">Fazer o diagnóstico rápido (opcional)</button>`}`;
+ $("resumo").innerHTML=`<span class="text-xs font-bold text-ouro-300">Seu pedido</span><p class="text-white font-semibold mt-1">${s.n} <span class="text-ouro-300">• ${s.p}</span></p><p class="text-sm text-stone-300">Unidade ${u.n} • ${u.end}${d?` • ${lab("curv",d.curv)}`:""}</p>${d?"":`<button type="button" data-go="diagnostico" class="text-sm font-bold text-ouro-300 underline mt-2">Fazer o diagnóstico rápido (opcional)</button>`}`;
  $("agServ").value=S.serv;
 }
 
@@ -436,7 +485,7 @@ document.addEventListener("click",e=>{
 $("agForm").addEventListener("submit",e=>{
  e.preventDefault();
  const s=SERV.find(x=>x.id===$("agServ").value),u=UNI[$("agUni").value];
- const m=[`Olá, Suelen! Vim pela prévia do site da *${NOME}* e gostaria de agendar um horário:`,"",`Cliente: *${$("agNome").value.trim()}*`,`Unidade: *${u.n}* (${u.end})`,`Serviço: *${s.n}*`,`Data preferida: *${dataBR($("agData").value)} (${TURNOS[turno]})*`];
+ const m=[`Olá, Suelen! Vim pelo site da *${NOME}* e gostaria de agendar um horário:`,"",`Cliente: *${$("agNome").value.trim()}*`,`Unidade: *${u.n}* (${u.end})`,`Serviço: *${s.n}* (${s.p})`,`Data preferida: *${dataBR($("agData").value)} (${TURNOS[turno]})*`];
  const d=S.dg;
  if(d)m.push(`Diagnóstico rápido: ${lab("curv",d.curv)}, fio ${lab("est",d.est).toLowerCase()}${d.met?`, objetivo: ${lab("met",d.met).toLowerCase()}`:""}`);
  const o=$("agObs").value.trim();if(o)m.push(`Observações: ${o}`);
