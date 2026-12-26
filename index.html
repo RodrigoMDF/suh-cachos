@@ -70,7 +70,7 @@ input[type=date]{color-scheme:dark}
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
       <!-- LOGO OFICIAL SUH CACHOS -->
-      <img src="logo.png" alt="Suh Cachos" class="w-11 h-11 object-contain rounded-full border border-ouro-400/30 bg-vinho-950/60 p-0.5 shadow-md">
+      <img src="logo.png" alt="Suh Cachos" class="w-12 h-12 object-contain rounded-full border border-ouro-400/40 bg-vinho-950/70 p-0.5 shadow-md">
       <div class="flex flex-col leading-tight">
         <strong class="font-serif text-lg sm:text-xl text-white tracking-wide">Suh Cachos</strong>
         <span class="text-[9px] uppercase tracking-widest text-ouro-300 font-bold">Soltura de Cachos &amp; Crespos</span>
@@ -97,8 +97,16 @@ input[type=date]{color-scheme:dark}
 
     <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
     <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+      <div class="card w-full p-5 flex flex-col items-center text-center" style="background:linear-gradient(180deg,rgba(102,17,56,.92),rgba(43,11,29,.94))">
+        <img src="logo.png" alt="Suh Cachos" class="w-40 sm:w-44 h-auto object-contain rounded-2xl">
+        <p class="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-ouro-300 mt-2.5">
+          Referência em soltura dos cachos e cabelos naturais
+        </p>
+        <div id="uniHero" class="mt-3 inline-flex rounded-full bg-black/55 p-1 border border-white/15 text-xs font-bold" role="group" aria-label="Unidades"></div>
+      </div>
+
       <div class="flex flex-col items-center lg:items-start w-full">
-        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Referência em soltura dos cachos e cabelos naturais</p>
+        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Estúdio especializado em cabelos naturais</p>
         <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] lg:leading-[1.1]">
           Cachos e crespos com <span class="text-ouro-300">cuidado de especialista</span>
         </h1>
@@ -526,7 +534,9 @@ document.querySelectorAll("[data-midia-tab]").forEach(btn=>{
 /* ===== Unidade e resumo ===== */
 function renderUni(){
  const u=UNI[S.uni];
- $("uniTop").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="seg px-2.5 sm:px-3 py-1.5 rounded-full text-stone-200 whitespace-nowrap" data-uni="${k}" aria-pressed="${k===S.uni}">${x.n}</button>`).join("");
+ const botoesUni=Object.entries(UNI).map(([k,x])=>`<button type="button" class="seg px-2.5 sm:px-3 py-1.5 rounded-full text-stone-200 whitespace-nowrap" data-uni="${k}" aria-pressed="${k===S.uni}">${x.n}</button>`).join("");
+ $("uniTop").innerHTML=botoesUni;
+ $("uniHero").innerHTML=botoesUni;
  $("uniCards").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="sel card text-left p-3.5" data-uni="${k}" aria-pressed="${k===S.uni}"><span class="flex items-center justify-between gap-1 mb-1"><span class="font-serif font-bold text-base text-white">${x.n}</span><span class="text-[11px] font-bold text-ouro-300 bg-rosa-500/20 px-2 py-0.5 rounded-full">${x.sig}</span></span><span class="block text-xs text-stone-200 leading-snug">${x.end}</span><span class="block text-[11px] text-stone-300 mt-1">${x.hor}</span></button>`).join("");
  $("uTag").textContent=u.tag;
  $("uTit").textContent="Unidade "+u.n;
