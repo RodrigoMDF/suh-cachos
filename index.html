@@ -225,29 +225,20 @@ input[type=date]{color-scheme:dark}
 
   <!-- VÍDEO DE RESULTADOS & DEPOIMENTOS -->
   <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start mt-10 pt-8 border-t border-white/10">
-    <!-- Vídeo com Abas (Resultados / Crespos em Destaque) -->
+    <!-- Vídeo com Abas (Crespos em Destaque / Resultados Gerais) -->
     <div class="lg:col-span-6 space-y-4 text-center">
       <div>
         <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300">Transformações em Vídeo</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Resultados Reais</h2>
-        <p class="text-xs sm:text-sm text-stone-300 mt-1">Assista ao compilado ou alterne para o destaque de cabelos crespos.</p>
+        <p class="text-xs sm:text-sm text-stone-300 mt-1">Assista ao destaque de cabelos crespos ou alterne para o compilado de resultados.</p>
       </div>
 
       <div class="inline-flex rounded-full bg-black/50 p-1 border border-white/15 text-xs font-bold" role="tablist" aria-label="Destaques em vídeo">
-        <button type="button" id="tab-resultados" role="tab" aria-selected="true" aria-controls="panel-resultados" data-midia-tab="resultados" class="midia-tab px-4 py-2 rounded-full text-stone-200 transition">Resultados Gerais</button>
-        <button type="button" id="tab-crespos" role="tab" aria-selected="false" aria-controls="panel-crespos" data-midia-tab="crespos" class="midia-tab px-4 py-2 rounded-full text-stone-200 transition">Crespos em Destaque</button>
+        <button type="button" id="tab-crespos" role="tab" aria-selected="true" aria-controls="panel-crespos" data-midia-tab="crespos" class="midia-tab px-4 py-2 rounded-full text-stone-200 transition">Crespos em Destaque</button>
+        <button type="button" id="tab-resultados" role="tab" aria-selected="false" aria-controls="panel-resultados" data-midia-tab="resultados" class="midia-tab px-4 py-2 rounded-full text-stone-200 transition">Resultados Gerais</button>
       </div>
 
-      <div id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados">
-        <div class="v-single-wrap">
-          <video id="resultadosVideo" controls autoplay loop muted playsinline preload="auto">
-            <source src="resultados.mp4" type="video/mp4">
-            Seu navegador não suporta vídeo.
-          </video>
-        </div>
-      </div>
-
-      <div id="panel-crespos" role="tabpanel" aria-labelledby="tab-crespos" hidden>
+      <div id="panel-crespos" role="tabpanel" aria-labelledby="tab-crespos">
         <div class="card p-5 max-w-md mx-auto text-left space-y-4">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-ouro-300">Especialidade em Crespos</span>
@@ -258,7 +249,7 @@ input[type=date]{color-scheme:dark}
             Aqui, o foco é manter o que o cabelo tem de mais bonito: volume, definição e identidade — com cuidado especializado para crespos e cabelos naturais.
           </p>
           <div class="v-single-wrap">
-            <video id="cresposVideo" controls loop muted playsinline preload="auto" poster="logo.png">
+            <video id="cresposVideo" controls autoplay loop muted playsinline preload="auto" poster="logo.png">
               <source src="video1.mp4" type="video/mp4">
               Seu navegador não suporta vídeo.
             </video>
@@ -266,6 +257,15 @@ input[type=date]{color-scheme:dark}
           <a href="https://www.instagram.com/reel/DSmqqBUDidp/?jplx=MWxhbHo1OTR6bzlmYg%3D%3D" target="_blank" rel="noopener noreferrer" class="btn b-gl w-full py-3 text-xs sm:text-sm">
             Assistir Reel original no Instagram ↗
           </a>
+        </div>
+      </div>
+
+      <div id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados" hidden>
+        <div class="v-single-wrap">
+          <video id="resultadosVideo" controls loop muted playsinline preload="auto">
+            <source src="resultados.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
         </div>
       </div>
     </div>
@@ -636,7 +636,7 @@ if(!REDUCE){
 document.addEventListener("visibilitychange",()=>document.body.classList.toggle("paused",document.hidden));
 
 renderUni();show(location.hash.slice(1));
-tocarVideoSeguro($("resultadosVideo"));
+tocarVideoSeguro($("cresposVideo"));
 </script>
 </body>
 </html>
