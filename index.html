@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suh Cachos | Especialista em Cachos e Crespos • São Gonçalo, Niterói e Maricá</title>
-<meta name="description" content="Soltura dos cachos, corte especializado, mechas, coloração, protocolos de tratamento e transição em Niterói, São Gonçalo e Maricá. Descubra seu protocolo e agende pelo WhatsApp.">
+<meta name="description" content="Referência em soltura dos cachos e cabelos naturais. Corte especializado, mechas, coloração, protocolos de tratamento e transição em Niterói, São Gonçalo e Maricá.">
 <meta name="theme-color" content="#2B0B1D">
 <meta property="og:title" content="Suh Cachos | Cachos e Crespos">
-<meta property="og:description" content="Descubra seu protocolo e agende pelo WhatsApp.">
+<meta property="og:description" content="Referência em soltura dos cachos e cabelos naturais. Descubra seu protocolo e agende pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,6 +58,7 @@ input[type=date]{color-scheme:dark}
 /* Vídeo Único de Resultados */
 .v-single-wrap{max-width:340px;margin:0 auto;border-radius:1.25rem;overflow:hidden;border:1px solid rgba(197,139,54,.3);box-shadow:0 12px 30px rgba(0,0,0,.55);background:#000}
 .v-single-wrap video{width:100%;aspect-ratio:9/16;max-height:520px;display:block;object-fit:cover}
+.midia-tab[aria-selected="true"]{background:linear-gradient(135deg,#B94D88,#A03F78);color:#fff;border-color:rgba(228,198,144,.45)}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -72,7 +73,7 @@ input[type=date]{color-scheme:dark}
       <img src="logo.png" alt="Suh Cachos" class="w-11 h-11 object-contain rounded-full border border-ouro-400/30 bg-vinho-950/60 p-0.5 shadow-md">
       <div class="flex flex-col leading-tight">
         <strong class="font-serif text-lg sm:text-xl text-white tracking-wide">Suh Cachos</strong>
-        <span class="text-[9px] uppercase tracking-widest text-ouro-300 font-bold">Especialista em Cachos</span>
+        <span class="text-[9px] uppercase tracking-widest text-ouro-300 font-bold">Soltura de Cachos &amp; Crespos</span>
       </div>
     </div>
 
@@ -97,7 +98,7 @@ input[type=date]{color-scheme:dark}
     <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
     <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
       <div class="flex flex-col items-center lg:items-start w-full">
-        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Estúdio especializado em cabelos naturais</p>
+        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Referência em soltura dos cachos e cabelos naturais</p>
         <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] lg:leading-[1.1]">
           Cachos e crespos com <span class="text-ouro-300">cuidado de especialista</span>
         </h1>
@@ -221,19 +222,47 @@ input[type=date]{color-scheme:dark}
 
   <!-- VÍDEO DE RESULTADOS & DEPOIMENTOS -->
   <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start mt-10 pt-8 border-t border-white/10">
-    <!-- Vídeo Consolidado -->
+    <!-- Vídeo com Abas (Resultados / Crespos em Destaque) -->
     <div class="lg:col-span-6 space-y-4 text-center">
       <div>
         <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300">Transformações em Vídeo</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Resultados Reais</h2>
-        <p class="text-xs sm:text-sm text-stone-300 mt-1">Assista ao compilado de atendimentos e depoimentos do estúdio.</p>
+        <p class="text-xs sm:text-sm text-stone-300 mt-1">Assista ao compilado ou alterne para o destaque de cabelos crespos.</p>
       </div>
 
-      <div class="v-single-wrap">
-        <video id="resultadosVideo" controls autoplay loop muted playsinline preload="metadata">
-          <source src="resultados.mp4" type="video/mp4">
-          Seu navegador não suporta vídeo.
-        </video>
+      <div class="inline-flex rounded-full bg-black/50 p-1 border border-white/15 text-xs font-bold" role="tablist" aria-label="Destaques em vídeo">
+        <button type="button" id="tab-resultados" role="tab" aria-selected="true" aria-controls="panel-resultados" data-midia-tab="resultados" class="midia-tab px-4 py-2 rounded-full text-stone-200 transition">Resultados Gerais</button>
+        <button type="button" id="tab-crespos" role="tab" aria-selected="false" aria-controls="panel-crespos" data-midia-tab="crespos" class="midia-tab px-4 py-2 rounded-full text-stone-200 transition">Crespos em Destaque</button>
+      </div>
+
+      <div id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados">
+        <div class="v-single-wrap">
+          <video id="resultadosVideo" controls autoplay loop muted playsinline preload="metadata">
+            <source src="resultados.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+        </div>
+      </div>
+
+      <div id="panel-crespos" role="tabpanel" aria-labelledby="tab-crespos" hidden>
+        <div class="card p-5 max-w-md mx-auto text-left space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ouro-300">Especialidade em Crespos</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rosa-500/20 text-rosa-300 border border-rosa-300/25">Destaque</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-white">Volume, definição e identidade</h3>
+          <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+            Aqui, o foco é manter o que o cabelo tem de mais bonito: volume, definição e identidade — com cuidado especializado para crespos e cabelos naturais.
+          </p>
+          <div class="v-single-wrap">
+            <video id="cresposVideo" controls playsinline preload="metadata" poster="logo.png">
+              <source src="crespos-destaque.mp4" type="video/mp4">
+            </video>
+          </div>
+          <a href="https://www.instagram.com/reel/DSmqqBUDidp/?jplx=MWxhbHo1OTR6bzlmYg%3D%3D" target="_blank" rel="noopener noreferrer" class="btn b-gl w-full py-3 text-xs sm:text-sm">
+            Assistir Reel original no Instagram ↗
+          </a>
+        </div>
       </div>
     </div>
 
@@ -341,7 +370,7 @@ input[type=date]{color-scheme:dark}
       <span>@suhcachos</span>
     </a>
   </div>
-  <p class="text-[11px] text-stone-400 pt-1">SUELEN BARBARA DE SOUZA DANTAS LTDA — CNPJ 59.759.810/0001-79</p>
+  <p class="text-[11px] text-stone-400 pt-1"><span class="whitespace-nowrap">SUELEN BARBARA DE SOUZA DANTAS LTDA</span> &bull; <span class="whitespace-nowrap">CNPJ 59.759.810/0001-79</span></p>
   <p class="text-[11px] text-stone-500">© 2026 Suh Cachos • Desenvolvido por <span class="text-ouro-300/80 font-semibold">RD Digital</span></p>
 </footer>
 
@@ -479,6 +508,20 @@ $("servs").innerHTML=SERV.map(s=>`<article class="card p-4 flex items-center jus
 $("agData").value=$("agData").min=hojeISO();
 $("agUni").onchange=e=>{S.uni=e.target.value;persist();renderUni()};
 $("agServ").onchange=e=>{S.serv=e.target.value;persist();renderResumo()};
+
+/* ===== Abas de Vídeo ===== */
+function setMidiaTab(alvo){
+  const isCrespos=alvo==="crespos";
+  $("tab-resultados").setAttribute("aria-selected",String(!isCrespos));
+  $("tab-crespos").setAttribute("aria-selected",String(isCrespos));
+  $("panel-resultados").hidden=isCrespos;
+  $("panel-crespos").hidden=!isCrespos;
+  if(isCrespos){const v=$("resultadosVideo");v&&v.pause()}
+  else{const v=$("cresposVideo");v&&v.pause()}
+}
+document.querySelectorAll("[data-midia-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>setMidiaTab(btn.dataset.midiaTab));
+});
 
 /* ===== Unidade e resumo ===== */
 function renderUni(){
