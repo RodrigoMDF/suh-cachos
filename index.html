@@ -59,6 +59,10 @@ input[type=date]{color-scheme:dark}
 .v-single-wrap{max-width:340px;margin:0 auto;border-radius:1.25rem;overflow:hidden;border:1px solid rgba(197,139,54,.3);box-shadow:0 12px 30px rgba(0,0,0,.55);background:#000}
 .v-single-wrap video{width:100%;aspect-ratio:9/16;max-height:520px;display:block;object-fit:cover}
 .midia-tab[aria-selected="true"]{background:linear-gradient(135deg,#B94D88,#A03F78);color:#fff;border-color:rgba(228,198,144,.45)}
+.hero-banner{background:linear-gradient(180deg,#5A1033 0%,#3A0922 65%,#220615 100%);border-bottom:1px solid rgba(197,139,54,.25);box-shadow:0 18px 36px -18px rgba(0,0,0,.85)}
+.hero-pills{background:rgba(21,5,16,.72);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-pills .seg[aria-pressed=true]{background:linear-gradient(180deg,#B94D88,#8F2F66);color:#fff;box-shadow:0 2px 10px rgba(185,77,136,.45)}
+.hero-cta{background:linear-gradient(180deg,#C55A96,#9E3872);box-shadow:0 10px 24px rgba(158,56,114,.42),inset 0 1px 0 rgba(255,255,255,.22)}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -97,12 +101,12 @@ input[type=date]{color-scheme:dark}
 
     <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
     <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-      <div class="card w-full p-5 flex flex-col items-center text-center" style="background:linear-gradient(180deg,rgba(102,17,56,.92),rgba(43,11,29,.94))">
-        <img src="logo.png" alt="Suh Cachos" class="w-40 sm:w-44 h-auto object-contain rounded-2xl">
-        <p class="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-ouro-300 mt-2.5">
-          Referência em soltura dos cachos e cabelos naturais
+      <div class="hero-banner -mx-4 sm:-mx-6 lg:mx-0 lg:rounded-3xl px-5 pt-5 pb-6 flex flex-col items-center text-center">
+        <img src="logo.png" alt="Suh Cachos" class="w-52 sm:w-60 h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,.45)]">
+        <p class="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-stone-100/95 mt-2">
+          Referência em solturas dos cachos e cabelos naturais
         </p>
-        <div id="uniHero" class="mt-3 inline-flex rounded-full bg-black/55 p-1 border border-white/15 text-xs font-bold" role="group" aria-label="Unidades"></div>
+        <div id="uniHero" class="hero-pills mt-4 inline-flex rounded-full p-1 text-xs sm:text-sm font-bold" role="group" aria-label="Unidades"></div>
       </div>
 
       <div class="flex flex-col items-center lg:items-start w-full">
@@ -121,7 +125,7 @@ input[type=date]{color-scheme:dark}
         </span>
 
         <div class="w-full max-w-sm lg:max-w-full space-y-3 mt-6 sm:flex sm:space-y-0 sm:gap-3.5 mx-auto lg:mx-0">
-          <button type="button" data-go="agenda" class="btn b-pri flex-1 py-4 text-base w-full">Agendar meu horário →</button>
+          <button type="button" data-go="agenda" class="btn hero-cta flex-1 py-4 text-base sm:text-lg w-full rounded-2xl">Agendar meu horário →</button>
           <button type="button" data-go="diagnostico" class="btn b-gl flex-1 py-3.5 text-sm w-full">✨ Descobrir protocolo ideal</button>
         </div>
       </div>
