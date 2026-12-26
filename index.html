@@ -37,7 +37,7 @@ body.paused .pt,body.paused .rays{animation-play-state:paused}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
 .dock{background:rgba(34,8,22,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.8)}
 .tab[aria-current=page]{background:linear-gradient(135deg,#B94D88,#A03F78);color:#fff;box-shadow:0 6px 16px rgba(160,63,120,.45)}
-.seg[aria-pressed=true]{background:#A03F78;color:#fff}
+.seg[aria-pressed=true]{background:#B94D88;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .sel[aria-pressed=true]{border-color:#C58B36;background:linear-gradient(160deg,rgba(160,63,120,.26),rgba(34,8,22,.92));box-shadow:0 0 22px rgba(197,139,54,.22)}
 .lb{display:block;font-size:.8rem;font-weight:700;color:#EDE6EA;margin-bottom:.35rem}
 .in{width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.85rem 1rem;color:#fff;font-size:16px}
@@ -57,11 +57,11 @@ input[type=date]{color-scheme:dark}
 
 /* Vídeo Único de Resultados */
 .v-single-wrap{max-width:340px;margin:0 auto;border-radius:1.25rem;overflow:hidden;border:1px solid rgba(197,139,54,.3);box-shadow:0 12px 30px rgba(0,0,0,.55);background:#000}
-.v-single-wrap video{width:100%;aspect-ratio:9/16;max-height:520px;display:block;object-fit:cover}
+.v-single-wrap video{width:100%;aspect-ratio:9/16;max-height:520px;display:block;object-fit:cover;transform:translateZ(0);backface-visibility:hidden}
 .midia-tab[aria-selected="true"]{background:linear-gradient(135deg,#B94D88,#A03F78);color:#fff;border-color:rgba(228,198,144,.45)}
-.hero-banner{background:linear-gradient(180deg,#5A1033 0%,#3A0922 65%,#220615 100%);border-bottom:1px solid rgba(197,139,54,.25);box-shadow:0 18px 36px -18px rgba(0,0,0,.85)}
-.hero-pills{background:rgba(21,5,16,.72);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.hero-pills .seg[aria-pressed=true]{background:linear-gradient(180deg,#B94D88,#8F2F66);color:#fff;box-shadow:0 2px 10px rgba(185,77,136,.45)}
+.hero-banner{background:#5E0E32;border-bottom:1px solid rgba(255,255,255,0.12);box-shadow:0 18px 36px -18px rgba(0,0,0,.85)}
+.hero-pills{background:#2A0716;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-pills .seg[aria-pressed=true]{background:#B94D88;color:#fff;box-shadow:0 2px 10px rgba(185,77,136,.45)}
 .hero-cta{background:linear-gradient(180deg,#C55A96,#9E3872);box-shadow:0 10px 24px rgba(158,56,114,.42),inset 0 1px 0 rgba(255,255,255,.22)}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
@@ -70,26 +70,26 @@ input[type=date]{color-scheme:dark}
 <div class="bg"></div><div class="rays"></div><div id="pts" aria-hidden="true"></div>
 
 <div class="relative z-10">
-<header class="sticky top-0 z-40 px-4 sm:px-6 py-3 border-b border-white/10" style="background:rgba(32,8,21,.95)">
-  <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
-      <!-- LOGO OFICIAL SUH CACHOS -->
-      <img src="logo.png" alt="Suh Cachos" class="w-12 h-12 object-contain rounded-full border border-ouro-400/40 bg-vinho-950/70 p-0.5 shadow-md">
-      <div class="flex flex-col leading-tight">
-        <strong class="font-serif text-lg sm:text-xl text-white tracking-wide">Suh Cachos</strong>
-        <span class="text-[9px] uppercase tracking-widest text-ouro-300 font-bold">Soltura de Cachos &amp; Crespos</span>
-      </div>
-    </div>
+<header class="relative z-40 w-full px-4 pt-8 pb-6 text-center" style="background:#5E0E32;border-bottom:1px solid rgba(255,255,255,0.12)">
+  <div class="max-w-md mx-auto flex flex-col items-center">
+    <!-- Logo grande centralizada -->
+    <img src="logo.png" alt="Suh Cachos" class="w-64 sm:w-72 h-auto object-contain mb-3 drop-shadow-lg">
 
-    <div class="flex items-center gap-4">
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-bold bg-black/40 p-1.5 rounded-full border border-white/10">
-        <button type="button" data-go="inicio" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Início</button>
-        <button type="button" data-go="diagnostico" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Diagnóstico</button>
-        <button type="button" data-go="servicos" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Serviços</button>
-        <button type="button" data-go="agenda" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Agenda</button>
-      </nav>
-      <div id="uniTop" class="inline-flex rounded-full bg-black/50 p-1 border border-white/15 text-[11px] sm:text-xs font-bold" role="group" aria-label="Unidade"></div>
-    </div>
+    <!-- Subtítulo -->
+    <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/95 mb-5 leading-snug">
+      Referência em solturas dos cachos e cabelos naturais
+    </p>
+
+    <!-- Pílula de unidades (Niterói | São Gonçalo | Maricá) -->
+    <div id="uniTop" class="hero-pills inline-flex items-center rounded-full p-1 text-xs sm:text-sm font-bold" role="group" aria-label="Unidade"></div>
+
+    <!-- Menu desktop (opcional, aparece só em telas grandes) -->
+    <nav class="hidden lg:flex items-center gap-1 text-sm font-bold bg-black/30 p-1.5 rounded-full border border-white/10 mt-4">
+      <button type="button" data-go="inicio" class="px-4 py-1.5 rounded-full text-stone-200 hover:text-white transition">Início</button>
+      <button type="button" data-go="diagnostico" class="px-4 py-1.5 rounded-full text-stone-200 hover:text-white transition">Diagnóstico</button>
+      <button type="button" data-go="servicos" class="px-4 py-1.5 rounded-full text-stone-200 hover:text-white transition">Serviços</button>
+      <button type="button" data-go="agenda" class="px-4 py-1.5 rounded-full text-stone-200 hover:text-white transition">Agenda</button>
+    </nav>
   </div>
 </header>
 
@@ -101,14 +101,6 @@ input[type=date]{color-scheme:dark}
 
     <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
     <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-      <div class="hero-banner -mx-4 sm:-mx-6 lg:mx-0 lg:rounded-3xl px-5 pt-5 pb-6 flex flex-col items-center text-center">
-        <img src="logo.png" alt="Suh Cachos" class="w-52 sm:w-60 h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,.45)]">
-        <p class="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-stone-100/95 mt-2">
-          Referência em solturas dos cachos e cabelos naturais
-        </p>
-        <div id="uniHero" class="hero-pills mt-4 inline-flex rounded-full p-1 text-xs sm:text-sm font-bold" role="group" aria-label="Unidades"></div>
-      </div>
-
       <div class="flex flex-col items-center lg:items-start w-full">
         <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ouro-300 mb-2">Estúdio especializado em cabelos naturais</p>
         <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] lg:leading-[1.1]">
@@ -249,7 +241,7 @@ input[type=date]{color-scheme:dark}
 
       <div id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados">
         <div class="v-single-wrap">
-          <video id="resultadosVideo" controls autoplay loop muted playsinline preload="metadata">
+          <video id="resultadosVideo" controls autoplay loop muted playsinline preload="auto">
             <source src="resultados.mp4" type="video/mp4">
             Seu navegador não suporta vídeo.
           </video>
@@ -267,8 +259,9 @@ input[type=date]{color-scheme:dark}
             Aqui, o foco é manter o que o cabelo tem de mais bonito: volume, definição e identidade — com cuidado especializado para crespos e cabelos naturais.
           </p>
           <div class="v-single-wrap">
-            <video id="cresposVideo" controls playsinline preload="metadata" poster="logo.png">
-              <source src="crespos-destaque.mp4" type="video/mp4">
+            <video id="cresposVideo" controls loop muted playsinline preload="auto" poster="logo.png">
+              <source src="video1.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo.
             </video>
           </div>
           <a href="https://www.instagram.com/reel/DSmqqBUDidp/?jplx=MWxhbHo1OTR6bzlmYg%3D%3D" target="_blank" rel="noopener noreferrer" class="btn b-gl w-full py-3 text-xs sm:text-sm">
@@ -521,15 +514,28 @@ $("agData").value=$("agData").min=hojeISO();
 $("agUni").onchange=e=>{S.uni=e.target.value;persist();renderUni()};
 $("agServ").onchange=e=>{S.serv=e.target.value;persist();renderResumo()};
 
-/* ===== Abas de Vídeo ===== */
+/* ===== Abas de Vídeo (Autoplay + Loop automático ao trocar aba) ===== */
+function tocarVideoSeguro(v){
+  if(!v)return;
+  v.muted=true;
+  v.playsInline=true;
+  v.play().catch(()=>{});
+}
 function setMidiaTab(alvo){
   const isCrespos=alvo==="crespos";
   $("tab-resultados").setAttribute("aria-selected",String(!isCrespos));
   $("tab-crespos").setAttribute("aria-selected",String(isCrespos));
   $("panel-resultados").hidden=isCrespos;
   $("panel-crespos").hidden=!isCrespos;
-  if(isCrespos){const v=$("resultadosVideo");v&&v.pause()}
-  else{const v=$("cresposVideo");v&&v.pause()}
+  const vRes=$("resultadosVideo");
+  const vCre=$("cresposVideo");
+  if(isCrespos){
+    vRes&&vRes.pause();
+    if(vCre){vCre.currentTime=0;tocarVideoSeguro(vCre)}
+  }else{
+    vCre&&vCre.pause();
+    if(vRes){tocarVideoSeguro(vRes)}
+  }
 }
 document.querySelectorAll("[data-midia-tab]").forEach(btn=>{
   btn.addEventListener("click",()=>setMidiaTab(btn.dataset.midiaTab));
@@ -540,7 +546,6 @@ function renderUni(){
  const u=UNI[S.uni];
  const botoesUni=Object.entries(UNI).map(([k,x])=>`<button type="button" class="seg px-2.5 sm:px-3 py-1.5 rounded-full text-stone-200 whitespace-nowrap" data-uni="${k}" aria-pressed="${k===S.uni}">${x.n}</button>`).join("");
  $("uniTop").innerHTML=botoesUni;
- $("uniHero").innerHTML=botoesUni;
  $("uniCards").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="sel card text-left p-3.5" data-uni="${k}" aria-pressed="${k===S.uni}"><span class="flex items-center justify-between gap-1 mb-1"><span class="font-serif font-bold text-base text-white">${x.n}</span><span class="text-[11px] font-bold text-ouro-300 bg-rosa-500/20 px-2 py-0.5 rounded-full">${x.sig}</span></span><span class="block text-xs text-stone-200 leading-snug">${x.end}</span><span class="block text-[11px] text-stone-300 mt-1">${x.hor}</span></button>`).join("");
  $("uTag").textContent=u.tag;
  $("uTit").textContent="Unidade "+u.n;
@@ -632,6 +637,7 @@ if(!REDUCE){
 document.addEventListener("visibilitychange",()=>document.body.classList.toggle("paused",document.hidden));
 
 renderUni();show(location.hash.slice(1));
+tocarVideoSeguro($("resultadosVideo"));
 </script>
 </body>
 </html>
