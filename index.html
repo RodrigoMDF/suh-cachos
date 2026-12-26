@@ -641,34 +641,39 @@ tocarVideoSeguro($("cresposVideo"));
 <!-- Correções Suh Cachos -->
 <script>
 (()=>{
-/* Dias de atendimento (0=domingo ... 6=sábado) */
+/* Datas travadas por unidade (0=domingo ... 6=sábado) */
 const DIAS={niteroi:[1,3,6],sg:[2,4,6],marica:[4,5,6]};
-const NOMES={niteroi:"segunda, quarta e sábado",sg:"terça, quinta e sábado",marica:"quinta, sexta e sábado"};
-const campo=$("agData");
-let escolheu=false;
-const proxima=k=>{
-  const d=new Date(hojeISO()+"T12:00");
-  while(!DIAS[k].includes(d.getDay()))d.setDate(d.getDate()+1);
-  return d.toISOString().slice(0,10);
-};
-function ajustar(){
-  const k=S.uni;
-  if(!escolheu)campo.value=proxima(k);
-  const dia=campo.value?new Date(campo.value+"T12:00").getDay():null;
-  campo.setCustomValidity(dia!==null&&!DIAS[k].includes(dia)?`A unidade ${UNI[k].n} atende ${NOMES[k]}. Escolha outra data.`:"");
-  /* Sábado fecha às 16h */
+const campo=document.createElement("select");
+campo.id="agData";
+campo.className="in";
+campo.required=true;
+$("agData").replaceWith(campo);
+
+function preencher(){
+  const atual=campo.value,d=new Date(hojeISO()+"T12:00");
+  campo.innerHTML="";
+  for(let i=0;i<60;i++,d.setDate(d.getDate()+1)){
+    if(!DIAS[S.uni].includes(d.getDay()))continue;
+    campo.add(new Option(d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"}),d.toISOString().slice(0,10)));
+  }
+  if([...campo.options].some(o=>o.value===atual))campo.value=atual;
+  turnoSabado();
+}
+/* Sábado fecha às 16h */
+function turnoSabado(){
+  const sab=new Date(campo.value+"T12:00").getDay()===6;
   const fim=document.querySelector('[data-turno="2"]');
-  fim.disabled=dia===6;
-  fim.style.opacity=dia===6?".4":"";
-  if(dia===6&&turno===2){
+  fim.disabled=sab;
+  fim.style.opacity=sab?".4":"";
+  if(sab&&turno===2){
     turno=1;
     $$("[data-turno]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.turno===turno));
   }
 }
-campo.addEventListener("change",()=>{escolheu=!!campo.value;ajustar();campo.reportValidity()});
+campo.addEventListener("change",turnoSabado);
 const renderOriginal=renderUni;
-renderUni=()=>{renderOriginal();ajustar()};
-ajustar();
+renderUni=()=>{renderOriginal();preencher()};
+preencher();
 
 /* Pausa os vídeos fora do Início */
 function videos(){
