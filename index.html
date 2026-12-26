@@ -638,5 +638,69 @@ document.addEventListener("visibilitychange",()=>document.body.classList.toggle(
 renderUni();show(location.hash.slice(1));
 tocarVideoSeguro($("cresposVideo"));
 </script>
+<!-- Correções Suh Cachos -->
+<script>
+(()=>{
+/* Dias de atendimento (0=domingo ... 6=sábado) */
+const DIAS={niteroi:[1,3,6],sg:[2,4,6],marica:[4,5,6]};
+const NOMES={niteroi:"segunda, quarta e sábado",sg:"terça, quinta e sábado",marica:"quinta, sexta e sábado"};
+const campo=$("agData");
+let escolheu=false;
+const proxima=k=>{
+  const d=new Date(hojeISO()+"T12:00");
+  while(!DIAS[k].includes(d.getDay()))d.setDate(d.getDate()+1);
+  return d.toISOString().slice(0,10);
+};
+function ajustar(){
+  const k=S.uni;
+  if(!escolheu)campo.value=proxima(k);
+  const dia=campo.value?new Date(campo.value+"T12:00").getDay():null;
+  campo.setCustomValidity(dia!==null&&!DIAS[k].includes(dia)?`A unidade ${UNI[k].n} atende ${NOMES[k]}. Escolha outra data.`:"");
+  /* Sábado fecha às 16h */
+  const fim=document.querySelector('[data-turno="2"]');
+  fim.disabled=dia===6;
+  fim.style.opacity=dia===6?".4":"";
+  if(dia===6&&turno===2){
+    turno=1;
+    $$("[data-turno]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.turno===turno));
+  }
+}
+campo.addEventListener("change",()=>{escolheu=!!campo.value;ajustar();campo.reportValidity()});
+const renderOriginal=renderUni;
+renderUni=()=>{renderOriginal();ajustar()};
+ajustar();
+
+/* Pausa os vídeos fora do Início */
+function videos(){
+  if(!$("v-inicio").classList.contains("on")){
+    $("cresposVideo").pause();
+    $("resultadosVideo").pause();
+  }else if(!$("panel-crespos").hidden){
+    $("cresposVideo").play().catch(()=>{});
+  }
+}
+addEventListener("hashchange",videos);
+videos();
+
+/* Área segura do iPhone */
+const base="calc(108px + env(safe-area-inset-bottom))";
+document.querySelector('a[aria-label="Falar no WhatsApp"]').style.bottom=base;
+$("cookie-banner").style.bottom=base;
+
+/* Volta o texto do botão de compartilhar */
+const share=$("shareBtn"),texto=share.textContent;
+share.addEventListener("click",()=>setTimeout(()=>share.textContent=texto,2500));
+
+/* Remove a foto de banco de imagens (fica o degradê) */
+const foto=document.querySelector('[style*="images.unsplash"]');
+if(foto)foto.style.removeProperty("background-image");
+
+/* Ícone da aba */
+document.head.insertAdjacentHTML("beforeend",'<link rel="icon" href="logo.png">');
+
+/* Aviso de demonstração no rodapé */
+document.querySelector("footer").insertAdjacentHTML("beforeend",'<p class="text-[11px] text-stone-400">Prévia demonstrativa</p>');
+})();
+</script>
 </body>
 </html>
